@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الموقع الرسمي لفضيلة الشيخ الدكتور أيمن بن علي موسى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #5c0f1e;
+      --primary-dark: #3f0813;
+      --gold: #c59d5f;
+      --gold-light: #e7d3ad;
+      --bg: #faf6ef;
+      --card: #ffffff;
+      --text: #2a1d1f;
+      --muted: #6c5b5e;
+      --border: #e6dccb;
+      --shelf: linear-gradient(180deg, #5d3a24 0%, #3d2415 100%);
+      --shadow: 0 8px 24px rgba(63, 8, 19, 0.08);
+    }
+
+    body.dark {
+      --bg: #161112;
+      --card: #22191b;
+      --text: #f5ede3;
+      --muted: #bcae9f;
+      --border: #3a2b2e;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 76px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--primary-dark);
+      color: #f3e6d3;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .social-links { display: flex; gap: 10px; align-items: center; }
+    .social-links a {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      transition: background 0.2s;
+    }
+    .social-links a:hover { background: var(--gold); color: #241214; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--gold-light);
+      display: grid; place-items: center;
+      font-family: 'Amiri', serif;
+      font-weight: 700; font-size: 1.15rem;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1rem; color: var(--primary); line-height: 1.3; }
+    body.dark .brand h1 { color: var(--gold-light); }
+    .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
+
+    .nav-desktop { display: none; gap: 18px; font-weight: 600; font-size: 0.92rem; }
+    .nav-desktop a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+    }
+
+    /* Container */
+    .container { max-width: 1120px; margin: auto; padding: 18px 16px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin-bottom: 18px;
+    }
+    .hero .subtitle { color: var(--gold-light); font-size: 0.9rem; margin-bottom: 6px; }
+    .hero h2 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero p { font-size: 0.92rem; opacity: 0.92; margin-bottom: 18px; }
+
+    .hero-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: right;
+    }
+    .mini-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(231, 211, 173, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .mini-card h3 { font-size: 0.95rem; color: var(--gold-light); margin-bottom: 4px; }
+    .mini-card p { font-size: 0.85rem; margin-bottom: 10px; }
+    .pill {
+      display: inline-block;
+      background: var(--gold);
+      color: #261013;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 {
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+    body.dark .sec-head h2 { color: var(--gold-light); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--primary);
+      color: #fff;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    body.dark .btn-outline { color: var(--gold-light); border-color: var(--gold); }
+    .btn-full { width: 100%; }
+
+    /* Schedule Tabs */
+    .days-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .day-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .day-tab.off { opacity: 0.72; }
+    .day-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .badge-off {
+      display: inline-block;
+      background: #e9d8d8;
+      color: #7c1c28;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .badge-on {
+      display: inline-block;
+      background: #d8efe1;
+      color: #155c34;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* Bookshelf */
+    .shelf-wrap {
+      background: linear-gradient(180deg, #4b2d1c 0%, #2c190f 100%);
+      border-radius: 16px;
+      padding: 18px 12px 14px;
+      border: 2px solid #75492e;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 12px;
+      align-items: end;
+    }
+    .book-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .book-visual {
+      width: 100%;
+      max-width: 145px;
+      height: 175px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+    .book-visual img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,0.55));
+      transition: transform 0.2s;
+    }
+    .book-item:hover .book-visual img { transform: translateY(-4px); }
+    .book-placeholder {
+      width: 112px;
+      height: 158px;
+      border-radius: 6px 10px 10px 6px;
+      background: linear-gradient(135deg, #741628, #420914);
+      color: #f6e7cf;
+      border-right: 6px solid #c59d5f;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -6px 8px 14px rgba(0,0,0,0.45);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .shelf-plank {
+      width: 100%;
+      height: 12px;
+      background: linear-gradient(180deg, #9a6541, #5a361e);
+      border-radius: 6px;
+      margin-top: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.45);
+    }
+    .book-title {
+      color: #f7ead7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+    .book-vols {
+      color: var(--gold-light);
+      font-size: 0.72rem;
+    }
+
+    /* Series Cards */
+    .series-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .series-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .series-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: 4px; }
+    body.dark .series-card h3 { color: var(--gold-light); }
+    .series-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+
+    /* Fatwa Accordion */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      color: var(--text);
+      padding: 13px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 14px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .contact-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .contact-btn:hover { border-color: var(--gold); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 1px solid var(--gold);
+    }
+    .upload-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    /* Bottom Mobile Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 60;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    }
+    .bottom-nav a {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .bottom-nav a:hover { color: var(--primary); }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .nav-desktop { display: flex; }
+      .hero-cards { grid-template-columns: 1fr 1fr; }
+      .books-grid { grid-template-columns: repeat(5, 1fr); }
+      .series-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div id="todayDate">الخميس • الموقع العلمي والدعوي الرسمي</div>
+    <div class="social-links">
+      <a href="https://www.facebook.com/abw.mar.aymn.mwsy" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.instagram.com/aymanmousa.1?evlk=amc0N2NvbnR3OGY0" target="_blank" rel="noopener">إنستجرام</a>
+      <a href="https://t.me/ayman0mousa" target="_blank" rel="noopener">تليجرام</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-logo">أ م</div>
+        <div>
+          <h1>الشيخ د. أيمن بن علي موسى</h1>
+          <span>منبر العلم والدعوة</span>
+        </div>
+      </div>
+      <nav class="nav-desktop">
+        <a href="#home">الرئيسية</a>
+        <a href="#schedule">جدول الدروس</a>
+        <a href="#books">المؤلفات</a>
+        <a href="#series">الشروحات</a>
+        <a href="#fatwas">الفتاوى</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="تبديل الوضع الليلي">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="subtitle">الموقع الرسمي لفضيلة الشيخ</div>
+      <h2>الدكتور أيمن بن علي موسى</h2>
+      <p>خُطب الجمعة • الدروس العلمية • المؤلفات والرسائل • الفتاوى</p>
+      <div class="hero-cards">
+        <div class="mini-card">
+          <h3>الدرس الأسبوعي القادم</h3>
+          <p>تفسير القرآن الكريم — الإثنين والخميس الساعة ٨:٠٠ م (بث مباشر عبر تليجرام)</p>
+          <span class="pill" id="countdown">جارٍ حساب الموعد القادم...</span>
+        </div>
+        <div class="mini-card">
+          <h3>الخطبة السابقة (صوتي)</h3>
+          <p>منهجية الاستقامة وثبات المسلم — مسجد النور</p>
+          <a class="pill" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع عبر تليجرام</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <section id="schedule">
+      <div class="sec-head">
+        <h2>جدول الدروس الأسبوعية</h2>
+        <span style="font-size:0.8rem;color:var(--muted);">الإجازة: السبت، الأحد، الثلاثاء، الأربعاء</span>
+      </div>
+      <div class="days-tabs" id="daysTabs"></div>
+      <div class="day-panel" id="dayPanel"></div>
+    </section>
+
+    <!-- Bookshelf -->
+    <section id="books">
+      <div class="sec-head">
+        <h2>مؤلفات الشيخ (كتب ورسائل)</h2>
+        <button class="btn btn-outline" id="openUploadBtn">📷 رفع صور الكتب الحقيقية</button>
+      </div>
+      <div class="shelf-wrap">
+        <div class="books-grid" id="booksGrid"></div>
+        <div class="shelf-plank"></div>
+      </div>
+    </section>
+
+    <!-- Series -->
+    <section id="series">
+      <div class="sec-head">
+        <h2>شروحات الكتب العلمية بالمساجد</h2>
+      </div>
+      <div class="series-grid">
+        <div class="series-card">
+          <h3>شرح صحيح البخاري</h3>
+          <p>شرح منهجي للأحاديث الصحيحة واستنباط الفوائد الفقهية والتربوية.</p>
+          <a class="btn btn-full" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع للسلسلة</a>
+        </div>
+        <div class="series-card">
+          <h3>شرح رياض الصالحين</h3>
+          <p>دروس تربوية وإيمانية ميسرة في تزكية النفس والآداب الشرعية.</p>
+          <a class="btn btn-full" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع للسلسلة</a>
+        </div>
+        <div class="series-card">
+          <h3>شرح العقيدة الواسطية</h3>
+          <p>تأصيل علمي واضح لمسائل الاعتقاد الصحيح على منهج أهل السنة.</p>
+          <a class="btn btn-full" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع للسلسلة</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fatwas -->
+    <section id="fatwas">
+      <div class="sec-head">
+        <h2>قسم الفتاوى والأسئلة</h2>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">س: ما حكم زكاة المال المدخر لشراء مسكن؟ <span>+</span></button>
+        <div class="faq-a">إذا بلغ المال النصاب وحال عليه الحول الهجري وجبت فيه الزكاة (٢.٥٪) حتى لو كان مدخراً لشراء مسكن، ما لم يُصرف في ثمنه قبل تمام الحول.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">س: كيفية تحقيق الخشوع في الصلاة؟ <span>+</span></button>
+        <div class="faq-a">يتحقق الخشوع باستحضار عظمة الله، وتدبر معاني الفاتحة والأذكار، والطمأنينة في الركوع والسجود، وتفريغ القلب من الشواغل قبل التكبير.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">س: ما حكم الحج بالتقسيط؟ <span>+</span></button>
+        <div class="faq-a">لا يجب الحج على من لا يملك الاستطاعة المالية، فإن استدان أو قسّط بغير ربا وكان قادراً على السداد صح حجه، والأولى ألا يُحمّل نفسه ديناً يشق عليه.</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="sec-head">
+        <h2>تواصل معنا ومتابعة البث المباشر</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-btn" href="https://www.facebook.com/abw.mar.aymn.mwsy" target="_blank" rel="noopener">فيسبوك</a>
+        <a class="contact-btn" href="https://www.instagram.com/aymanmousa.1?evlk=amc0N2NvbnR3OGY0" target="_blank" rel="noopener">إنستجرام</a>
+        <a class="contact-btn" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">تليجرام</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة © الموقع الرسمي لفضيلة الشيخ الدكتور أيمن بن علي موسى
+  </footer>
+
+  <!-- Bottom Mobile Nav -->
+  <nav class="bottom-nav">
+    <a href="#home">الرئيسية</a>
+    <a href="#schedule">الدروس</a>
+    <a href="#books">المؤلفات</a>
+    <a href="#fatwas">الفتاوى</a>
+  </nav>
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal">
+      <div class="sec-head">
+        <h2>رفع صور الكتب الحقيقية (PNG)</h2>
+        <button class="icon-btn" id="closeUploadBtn">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
+        اختر الصور المفرغة من جهازك لكل كتاب، وسيتم حفظها وعرضها فوراً على الرف الخشبي.
+      </p>
+      <div id="uploadList"></div>
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <button class="btn btn-outline btn-full" id="resetCoversBtn">استعادة الافتراضي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dark Mode
+    const themeBtn = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Schedule Data
+    const schedule = [
+      { day: 'السبت', off: true, title: 'إجازة أسبوعية', desc: 'لا توجد دروس مجدولة في هذا اليوم.' },
+      { day: 'الأحد', off: true, title: 'إجازة أسبوعية', desc: 'لا توجد دروس مجدولة في هذا اليوم.' },
+      { day: 'الإثنين', off: false, title: 'الدرس العلمي الأسبوعي', desc: 'الساعة ٨:٠٠ مساءً — بالمسجد وبث مباشر عبر قناة التليجرام.' },
+      { day: 'الثلاثاء', off: true, title: 'إجازة أسبوعية', desc: 'لا توجد دروس مجدولة في هذا اليوم.' },
+      { day: 'الأربعاء', off: true, title: 'إجازة أسبوعية', desc: 'لا توجد دروس مجدولة في هذا اليوم.' },
+      { day: 'الخميس', off: false, title: 'درس التفسير والعقيدة', desc: 'الساعة ٨:٠٠ مساءً — بالمسجد وبث مباشر عبر قناة التليجرام.' },
+      { day: 'الجمعة', off: false, title: 'خطبة الجمعة', desc: 'الساعة ١٢:٠٠ ظهراً — مسجد النور، وتُنشر صوتياً عبر التليجرام.' }
+    ];
+
+    const daysTabs = document.getElementById('daysTabs');
+    const dayPanel = document.getElementById('dayPanel');
+
+    function renderDay(idx) {
+      document.querySelectorAll('.day-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const item = schedule[idx];
+      dayPanel.innerHTML = `
+        <span class="${item.off ? 'badge-off' : 'badge-on'}">${item.off ? 'إجازة' : 'درس متاح'}</span>
+        <h3 style="margin-bottom:6px;">${item.day} — ${item.title}</h3>
+        <p style="font-size:0.88rem;color:var(--muted);">${item.desc}</p>
+      `;
+    }
+
+    schedule.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'day-tab' + (item.off ? ' off' : '');
+      btn.textContent = item.day;
+      btn.onclick = () => renderDay(idx);
+      daysTabs.appendChild(btn);
+    });
+    const jsDay = new Date().getDay(); // 0=Sun..6=Sat
+    const arIdx = (jsDay + 1) % 7;
+    renderDay(arIdx);
+
+    // Books Data
+    const books = [
+      { id: 'book_adillah', title: 'أدلة بداية المتفقه', vols: 'مجلد واحد' },
+      { id: 'book_ithaf', title: 'إتحاف ذوي العقول الرشيدة', vols: 'شرح البداية في العقيدة' },
+      { id: 'book_ghayah', title: 'غاية المأمول', vols: 'شرح البداية في الأصول' },
+      { id: 'book_rawda', title: 'روضة المتنزه', vols: '٤ مجلدات' },
+      { id: 'book_zad', title: 'زاد السالكين', vols: 'مجلدان' }
+    ];
+
+    const booksGrid = document.getElementById('booksGrid');
+    function renderBooks() {
+      booksGrid.innerHTML = '';
+      books.forEach(b => {
+        const saved = localStorage.getItem(b.id);
+        const div = document.createElement('div');
+        div.className = 'book-item';
+        div.innerHTML = `
+          <div class="book-visual">
+            ${saved
+              ? `<img src="${saved}" alt="${b.title}" />`
+              : `<div class="book-placeholder"><span>${b.vols}</span><span>${b.title}</span><span>دار ابن رجب</span></div>`
+            }
+          </div>
+          <div class="book-title">${b.title}</div>
+          <div class="book-vols">${b.vols}</div>
+        `;
+        booksGrid.appendChild(div);
+      });
+    }
+    renderBooks();
+
+    // Upload Modal
+    const uploadModal = document.getElementById('uploadModal');
+    const uploadList = document.getElementById('uploadList');
+    document.getElementById('openUploadBtn').onclick = () => uploadModal.classList.add('show');
+    document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('show');
+    uploadModal.onclick = e => { if (e.target === uploadModal) uploadModal.classList.remove('show'); };
+
+    books.forEach(b => {
+      const row = document.createElement('div');
+      row.className = 'upload-row';
+      row.innerHTML = `
+        <strong>${b.title}</strong>
+        <input type="file" accept="image/*" style="max-width:170px;" />
+      `;
+      row.querySelector('input').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          localStorage.setItem(b.id, ev.target.result);
+          renderBooks();
+        };
+        reader.readAsDataURL(file);
+      });
+      uploadList.appendChild(row);
+    });
+
+    document.getElementById('resetCoversBtn').onclick = () => {
+      books.forEach(b => localStorage.removeItem(b.id));
+      renderBooks();
+    };
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    // Simple Countdown to 8:00 PM
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date();
+      target.setHours(20, 0, 0, 0);
+      if (now >= target) target.setDate(target.getDate() + 1);
+      const diff = target - now;
+      const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      document.getElementById('countdown').textContent = `باقي على موعد ٨:٠٠ م: ${h}:${m}:${s}`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
