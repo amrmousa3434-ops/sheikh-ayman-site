@@ -1228,8 +1228,9 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
       if (box) { box.textContent = 'اكتب اقتراحك أولًا.'; box.classList.add('err'); }
       return;
     }
+    var SUGGEST_WA = '201000434457';
     var msg = 'اقتراح من زائر الموقع:\n' + v;
-    window.open('https://wa.me/201005313891?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    window.open('https://wa.me/' + SUGGEST_WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     if (box) { box.textContent = 'تم فتح واتساب — اضغط «إرسال» هناك.'; box.classList.remove('err'); }
   });
 
