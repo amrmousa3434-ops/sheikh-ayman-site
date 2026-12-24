@@ -345,7 +345,7 @@ html[data-theme="dark"]{
   --wine:#F2DFB8; --wine2:#E4C88F; --wine3:#C79A6A;
   --cream:#131010; --cream2:#1A1414; --card:#1E1618;
   --gold:#D8BC7E; --gold2:#A9863F; --gold3:#4A3A28;
-  --ink:#F4EADB; --mut:#BCAB98; --line:#3A2A2A;
+  --ink:#F0E7DA; --mut:#D3C2AE; --line:#4A3638;
 }
 html:not([data-theme="dark"]) .iconbtn.th-sun{display:none}
 html[data-theme="dark"] .iconbtn.th-moon{display:none}
@@ -441,6 +441,54 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .about p,.about li,.about h4,p,li,h1,h2,h3,h4,h5,span,b,i,em,a{line-height:inherit}
 
+/* ===== تباين النصوص في الوضع المظلم ===== */
+html[data-theme="dark"] [style*="#7A6152"],
+html[data-theme="dark"] [style*="#5B4438"],
+html[data-theme="dark"] [style*="#4E3A30"],
+html[data-theme="dark"] [style*="#9A8A7E"],
+html[data-theme="dark"] [style*="#A79383"]{color:var(--mut) !important}
+html[data-theme="dark"] .about p,
+html[data-theme="dark"] .about li,
+html[data-theme="dark"] .qlist li,
+html[data-theme="dark"] .bk .mt,
+html[data-theme="dark"] .bk .soon,
+html[data-theme="dark"] .phd-t{color:var(--mut)}
+html[data-theme="dark"] .list span,
+html[data-theme="dark"] .pcard .m,
+html[data-theme="dark"] .ptime,
+html[data-theme="dark"] .pghead p,
+html[data-theme="dark"] .hero .sub,
+html[data-theme="dark"] .d span,
+html[data-theme="dark"] .next span,
+html[data-theme="dark"] .next .trow,
+html[data-theme="dark"] .khf .dur{color:var(--mut)}
+html[data-theme="dark"] .bh h2,
+html[data-theme="dark"] .pcard h3,
+html[data-theme="dark"] .pcard .t,
+html[data-theme="dark"] .pdf .pt b,
+html[data-theme="dark"] .pdf .pt i,
+html[data-theme="dark"] .list b,
+html[data-theme="dark"] .sc b,
+html[data-theme="dark"] .bk h5,
+html[data-theme="dark"] .khh span,
+html[data-theme="dark"] .next b,
+html[data-theme="dark"] .count{color:var(--ink)}
+html[data-theme="dark"] .sc .n,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .d b,
+html[data-theme="dark"] .next .cd,
+html[data-theme="dark"] .next .trow .tl,
+html[data-theme="dark"] .pdfcd .cd,
+html[data-theme="dark"] .pcard .cd,
+html[data-theme="dark"] .about .more{color:var(--gold)}
+html[data-theme="dark"] .d.off span,
+html[data-theme="dark"] .cov.ph i{color:var(--mut)}
+
+/* عدّاد خطبة الجمعة */
+.d .jcd{display:block;font-family:'Changa';font-weight:800;font-size:6.5px;color:var(--wine2);margin-top:3px;line-height:1.6}
+html[data-theme="dark"] .d .jcd{color:var(--gold)}
+html[data-theme="dark"] .d.on .jcd{color:#FBF1D8}
+
 /* single-file page router */
 .page{display:none}
 .page.on{display:block}
@@ -502,6 +550,9 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="vid" data-tg="https://t.me/ayman0mousa/7679?embed=1&amp;discussion=0&amp;single=1" role="button" tabindex="0" aria-label="تشغيل خطبة جبر الخواطر">
         <img src="https://cdn4.telesco.pe/file/fXmGhsvvp49n_y8wgEEXR0QcuQlSFUp9uy0UX7KP_GVb9rnSghZB0QXbFmE6B8fZk9knJ-r72NBe0E59_mBodlw5hgAEvzKB5_ATFraI3-pXQ1ruZH6FxtTZcjwfff3gJiROYekOxDKJShGFMj_1BPsdfo9PnQ7hMOL4rwts3oRZFtCjJMdFuKgDUEHVhTM1EYvi0soB_1AlC6rOmaYLlWDfLIvBMDoxCfTRfsZQHsrgRYSCrzXA5Ub34Eag8m4cial89gLshdPE1Qd9MeMEywZD2Lja3kEfnx0qglOpCCslqXzbvZYwgp-HLqy5f6X8Mhm6YVbSOhse3SBOUC7WdQ.jpg" alt="خطبة جبر الخواطر" loading="lazy">
         <span class="play"></span>
+      </div>
+      <div class="count-row">
+        <div class="count"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg> <span class="cd" data-cd="jumuah">—</span></div>
       </div>
       <a class="pl-tg" href="https://t.me/ayman0mousa/7679" target="_blank" rel="noopener">مشاهدة الخطبة على التليجرام</a>
     </div>
@@ -821,6 +872,7 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
         return '<div class="d' + (d.state ? ' ' + esc(d.state) : '') + '">' +
           (d.badge ? '<i class="bdg">' + esc(d.badge) + '</i>' : '') +
           '<b>' + esc(d.name) + '</b><span>' + esc(d.text) + '</span>' +
+          (d.name === 'الجمعة' ? '<span class="cd jcd" data-cd="jumuah">—</span>' : '') +
           (d.text2 ? '<span class="sub">' + esc(d.text2) + '</span>' : '') +
           (d.time ? '<em>' + esc(d.time) + '</em>' : '') +
           (d.live ? '<a class="live" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">مباشر على التليجرام</a>' : '') + '</div>';
@@ -997,6 +1049,12 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
       pdfT = cairoDate(cp.y, cp.m, cp.d + add, 0, 0);
     }
     each('[data-cd="pdf"]', function (e) { e.textContent = pdfOpen ? 'متاح الآن' : cdText(pdfT, now); });
+    /* عدّاد خطبة الجمعة: الجمعة ١٢:٠٠ م بتوقيت القاهرة، ومدة الخطبة ٧٥ دقيقة */
+    var jt = nextOf({ dow: 5, h: 12, mi: 0 }, now);
+    var jtxt;
+    if (jt != null && now >= jt && now < jt + SCHED.durationMin * 60000) jtxt = 'الخطبة الآن';
+    else jtxt = cdText(jt, now);
+    each('[data-cd="jumuah"]', function (e) { e.textContent = jtxt; });
     each('[data-pdf-live]', function (e) {
       if (pdfOpen) e.classList.add('live'); else e.classList.remove('live');
     });
