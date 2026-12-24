@@ -504,6 +504,12 @@ html[data-theme="dark"] .btxt{color:var(--mut)}
 html[data-theme="dark"] .bsub{color:var(--ink)}
 @media(max-width:760px){.bsub{font-size:12px;margin:16px 0 6px}.btxt{font-size:11px;line-height:2.05}}
 
+/* ملاحظة نموذج السؤال */
+.fnote{font-size:10.5px;color:var(--mut);margin-top:10px;line-height:1.9}
+.fnote.err{color:#B23A2E}
+html[data-theme="dark"] .fnote{color:var(--mut)}
+html[data-theme="dark"] .fnote.err{color:#E88A7D}
+
 /* single-file page router */
 .page{display:none}
 .page.on{display:block}
@@ -781,9 +787,9 @@ html[data-theme="dark"] .bsub{color:var(--ink)}
   </section>
   <section class="box">
     <div class="bh"><h2>أرسل سؤالك</h2></div>
-    <div class="fsearch" style="flex-direction:column"><input placeholder="الاسم"><input placeholder="البريد أو الهاتف"><input placeholder="نص السؤال"></div>
-    <a class="btn" style="width:100%;justify-content:center" href="#">إرسال</a>
-    <p style="font-size:10px;color:#7A6152;margin-top:10px" data-t="contact.form.note">[ النموذج تجريبي — يُربط بخدمة الإرسال عند النشر ]</p>
+    <div class="fsearch" style="flex-direction:column"><input id="qname" placeholder="الاسم"><input id="qcontact" placeholder="البريد أو الهاتف"><input id="qtext" placeholder="نص السؤال"></div>
+    <a class="btn" id="qsend" style="width:100%;justify-content:center" href="#">إرسال</a>
+    <p class="fnote" id="qmsg">سيفتح سؤالك في واتساب، وتضغط «إرسال» هناك.</p>
   </section>
  </div>
 </main></div>
@@ -1175,6 +1181,25 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
       try { localStorage.setItem(KEY, next); } catch (err) { /* لا تخزين */ }
     });
   })();
+
+
+  /* إرسال السؤال عبر واتساب */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document && !(t.id === 'qsend')) t = t.parentNode;
+    if (!t || t === document) return;
+    e.preventDefault();
+    var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var n = g('qname'), c = g('qcontact'), q = g('qtext');
+    var box = document.getElementById('qmsg');
+    if (!n || !c || !q) {
+      if (box) { box.textContent = 'اكتب الاسم ووسيلة التواصل ونص السؤال.'; box.classList.add('err'); }
+      return;
+    }
+    var msg = 'الاسم: ' + n + '\n' + 'الهاتف أو البريد: ' + c + '\n' + 'السؤال: ' + q;
+    window.open('https://wa.me/201005313891?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    if (box) { box.textContent = 'تم فتح واتساب — اضغط «إرسال» هناك.'; box.classList.remove('err'); }
+  });
 
   function ready() {
     chrome(); scalars(); lists();
