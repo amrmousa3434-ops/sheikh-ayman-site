@@ -520,6 +520,13 @@ html[data-theme="dark"] .bk .soon{color:#F08C7E}
 .ltag{font-size:9.5px;color:var(--wine2);white-space:nowrap;font-weight:600}
 html[data-theme="dark"] .ltag{color:var(--gold)}
 
+/* صورة الشيخ في صفحة «عن الشيخ» */
+.portrait-wrap{display:flex;justify-content:center;margin:4px 0 18px}
+.portrait{width:136px;height:136px;border-radius:50%;object-fit:cover;object-position:50% 38%;
+  border:2px solid var(--gold2);padding:4px;background:var(--card);
+  box-shadow:0 10px 24px rgba(92,21,38,.14)}
+html[data-theme="dark"] .portrait{border-color:var(--gold);background:var(--card);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+
 /* single-file page router */
 .page{display:none}
 .page.on{display:block}
@@ -628,6 +635,7 @@ html[data-theme="dark"] .ltag{color:var(--gold)}
  <div>
   <section class="box">
     <div class="bh"><h2>نبذة</h2></div>
+    <div class="portrait-wrap"><img loading="lazy" class="portrait" src="img/sheikh-portrait.webp" alt="فضيلة الشيخ الدكتور أيمن بن علي موسى" width="280" height="280"></div>
     <p style="font-size:12px;line-height:2;color:#5B4438" data-t="about.short">فضيلة الشيخ الدكتور أيمن بن علي موسى: شيخ وداعية، يجمع بين التدريس والخطابة والتأليف.</p>
     <h4 class="bsub">النشأة</h4>
     <p class="btxt">نشأ فضيلة الشيخ الدكتور أيمن بن علي موسى في بلدته بمحافظة كفر الشيخ، بين أهله.</p>
