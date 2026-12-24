@@ -757,7 +757,7 @@ html[data-theme="dark"] .bk .soon{color:#F08C7E}
  </section>
  <section class="box" style="margin-top:16px">
   <div class="bh"><h2>حلقات السلسلة</h2><a href="https://t.me/ayman0mousa" target="_blank" rel="noopener">كل الحلقات ←</a><a href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">يوتيوب ←</a></div>
-  <ul class="list" data-list="episodes"><li><div><b>الفقه الميسر — فقه المعاملات (٨)</b><span>٢٣ ديسمبر ٢٠٢٦ • مسجد الأنوار المحمدية</span></div><span class="tag">صوت</span></li><li><div><b>إتحاف ذوي العقول الرشيدة — ٤١</b><span>١٨ ديسمبر ٢٠٢٦ • البداية في العقيدة</span></div><span class="tag">صوت</span></li><li><div><b>تمام المنة — المجلس ٧١</b><span>١٨ ديسمبر ٢٠٢٦ • باب صلاة الجمعة ٢</span></div><span class="tag">صوت</span></li><li><div><b>حلية طالب العلم — المجلس ٢٧</b><span>١٧ ديسمبر ٢٠٢٦</span></div><span class="tag">صوت</span></li><li><div><b>الإفصاح عن معاني الصحاح — ١٤١</b><span>١٧ ديسمبر ٢٠٢٦</span></div><span class="tag">صوت</span></li><li><div><b>جامع أحكام النساء — المجلس ٤٦</b><span>١٥ ديسمبر ٢٠٢٦ • بث مباشر</span></div><span class="tag">مباشر</span></li></ul>
+  <ul class="list" data-list="episodes" data-hide-tag="صوت"><li><div><b>الفقه الميسر — فقه المعاملات (٨)</b><span>٢٣ ديسمبر ٢٠٢٦ • مسجد الأنوار المحمدية</span></div></li><li><div><b>إتحاف ذوي العقول الرشيدة — ٤١</b><span>١٨ ديسمبر ٢٠٢٦ • البداية في العقيدة</span></div></li><li><div><b>تمام المنة — المجلس ٧١</b><span>١٨ ديسمبر ٢٠٢٦ • باب صلاة الجمعة ٢</span></div></li><li><div><b>حلية طالب العلم — المجلس ٢٧</b><span>١٧ ديسمبر ٢٠٢٦</span></div></li><li><div><b>الإفصاح عن معاني الصحاح — ١٤١</b><span>١٧ ديسمبر ٢٠٢٦</span></div></li><li><div><b>جامع أحكام النساء — المجلس ٤٦</b><span>١٥ ديسمبر ٢٠٢٦ • بث مباشر</span></div><span class="tag">مباشر</span></li></ul>
  </section>
 </main></div>
 <div class="page" id="books"><section class="pghead"><div class="wrap">
@@ -941,8 +941,10 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
     'episodes': function (box) {
       var E = D.episodes || [];
       if (!E.length) return;
+      var hide = box.getAttribute('data-hide-tag');
       box.innerHTML = E.map(function (x) {
-        return '<li><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div><span class="tag">' + esc(x.tag) + '</span>' +
+        return '<li><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
+          (hide && x.tag === hide ? '' : '<span class="tag">' + esc(x.tag) + '</span>') +
           (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">مباشر على التليجرام</a>' : '') + '</li>';
       }).join('');
     },
