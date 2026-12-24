@@ -407,6 +407,35 @@ html[data-theme="dark"] body:before{opacity:.30}
 html[data-theme="dark"] body:after{background:radial-gradient(640px 430px at 50% -8%,rgba(216,188,126,.10),transparent 72%),radial-gradient(560px 400px at 92% 112%,rgba(124,34,51,.18),transparent 72%)}
 @media(max-width:760px){html[data-theme="dark"] nav.main a{background:#241B1D;border-color:var(--line)}}
 
+/* ===== الدكتوراه الفخرية (صفحة عن الشيخ) ===== */
+.phd{padding:30px 26px 30px;text-align:center}
+.phd .phd-h{justify-content:center;border-bottom:none;margin-bottom:0;padding-bottom:0}
+.phd .phd-h h2{font-size:17px;justify-content:center}
+.phd-orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 16px}
+.phd-orn i{display:block;width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.phd-orn i:last-child{background:linear-gradient(90deg,var(--gold2),transparent)}
+.phd-orn b{display:block;width:6px;height:6px;transform:rotate(45deg);background:var(--gold2);opacity:.75}
+.phd-t{max-width:620px;margin:0 auto 24px;font-size:12px;color:#5B4438;line-height:2.1}
+.phd-frame{max-width:660px;margin:0 auto;padding:11px;border:1px solid rgba(176,138,62,.45);border-radius:14px;background:rgba(216,188,126,.07)}
+.phd-main{display:block;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.phd-main img{width:100%;height:auto;display:block}
+.phd-row{display:flex;justify-content:center;align-items:flex-start;gap:16px;margin-top:22px}
+.phd-row a{width:104px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card);transition:transform .2s ease,box-shadow .2s ease}
+.phd-row a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(92,21,38,.14)}
+.phd-row img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}
+@media(max-width:760px){
+ .phd{padding:22px 14px 24px}
+ .phd .phd-h h2{font-size:15px}
+ .phd-t{font-size:11px;line-height:2;margin-bottom:18px}
+ .phd-frame{padding:8px;border-radius:12px}
+ .phd-row{gap:10px;margin-top:16px}
+ .phd-row a{width:88px}
+}
+html[data-theme="dark"] .phd-t{color:var(--mut)}
+html[data-theme="dark"] .phd-frame{background:rgba(216,188,126,.05);border-color:rgba(216,188,126,.30)}
+html[data-theme="dark"] .phd-main,
+html[data-theme="dark"] .phd-row a{background:var(--card);border-color:var(--line);box-shadow:none}
+
 /* single-file page router */
 .page{display:none}
 .page.on{display:block}
@@ -522,6 +551,22 @@ html[data-theme="dark"] body:after{background:radial-gradient(640px 430px at 50%
       <li><div><b>الشيخ وحيد بالي (حفظه الله)</b></div></li>
       <li><div><b>الشيخ محمد حسان (حفظه الله)</b></div></li>
     </ul>
+  </section>
+
+  <section class="box phd">
+    <div class="bh phd-h"><h2>الدكتوراه الفخرية</h2></div>
+    <div class="phd-orn"><i></i><b></b><i></i></div>
+    <p class="phd-t">منحت جامعة صفوة للتعليم العالي فضيلة الشيخ الدكتور أيمن بن علي موسى درجة الدكتوراه الفخرية في الدراسات الإسلامية، بتاريخ ٥ شعبان ١٤٤٢ هـ — ٢٠٢١ م، تقديرًا لجهوده في الدعوة إلى الله ونشر العلم.</p>
+    <div class="phd-frame">
+      <a class="phd-main" href="phd/certificate.jpg" target="_blank" rel="noopener" aria-label="شهادة الدكتوراه الفخرية بالحجم الكامل">
+        <img src="phd/certificate.jpg" alt="شهادة الدكتوراه الفخرية" loading="lazy">
+      </a>
+    </div>
+    <div class="phd-row">
+      <a href="phd/congrats-1.jpg" target="_blank" rel="noopener"><img src="phd/congrats-1.jpg" alt="تصميم تهنئة" loading="lazy"></a>
+      <a href="phd/congrats-2.jpg" target="_blank" rel="noopener"><img src="phd/congrats-2.jpg" alt="تصميم تهنئة" loading="lazy"></a>
+      <a href="phd/congrats-3.jpg" target="_blank" rel="noopener"><img src="phd/congrats-3.jpg" alt="تصميم تهنئة" loading="lazy"></a>
+    </div>
   </section>
   
  </div>
