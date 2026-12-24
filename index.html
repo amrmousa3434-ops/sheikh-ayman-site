@@ -495,6 +495,15 @@ html[data-theme="dark"] .d.on .jcd{color:#FBF1D8}
 html[data-theme="dark"] .wa-num{color:var(--mut)}
 @media(max-width:760px){.btn.wa{width:100%}}
 
+/* ===== تقسيم النبذة ===== */
+.bsub{display:flex;align-items:center;gap:8px;font-family:'Changa';font-weight:800;font-size:12.5px;color:var(--wine);margin:20px 0 7px;line-height:1.6}
+.bsub:first-of-type{margin-top:16px}
+.bsub:before{content:"";width:16px;height:2px;border-radius:2px;background:var(--gold2);flex:0 0 auto}
+.btxt{font-size:11.5px;color:#5B4438;line-height:2;margin:0}
+html[data-theme="dark"] .btxt{color:var(--mut)}
+html[data-theme="dark"] .bsub{color:var(--ink)}
+@media(max-width:760px){.bsub{font-size:12px;margin:16px 0 6px}.btxt{font-size:11px;line-height:2.05}}
+
 /* single-file page router */
 .page{display:none}
 .page.on{display:block}
@@ -604,7 +613,14 @@ html[data-theme="dark"] .wa-num{color:var(--mut)}
   <section class="box">
     <div class="bh"><h2>نبذة</h2></div>
     <p style="font-size:12px;line-height:2;color:#5B4438" data-t="about.short">فضيلة الشيخ الدكتور أيمن بن علي موسى: شيخ وداعية، يجمع بين التدريس والخطابة والتأليف.</p>
-    <p style="font-size:11.5px;line-height:2;color:#7A6152;margin-top:12px" data-t="about.full">نشأ فضيلة الشيخ الدكتور أيمن بن علي موسى في بلدته بمحافظة كفر الشيخ، بين أهله، ثم أخذ في طلب العلم على أيدي نخبة من أهل العلم، تتلمذ عليهم وأخذ عنهم، وهم المشايخ المذكورون في هذه الصفحة، وكان ألزمهم له فضيلة الشيخ وحيد بالي، فقد صحبه في أكثر دروسه وفي كثير من بعثاته الدعوية. وقد جعل همّه بعد ذلك تعليم الناس ونشر العلم، فقام على خطبة الجمعة، وأخذ يدرّس الدروس الأسبوعية، ويشرح الكتب العلمية في المساجد، ويجمع إلى التعليم التأليف. وله مؤلفات ورسائل صادرة عن دار ابن رجب.</p>
+    <h4 class="bsub">النشأة</h4>
+    <p class="btxt">نشأ فضيلة الشيخ الدكتور أيمن بن علي موسى في بلدته بمحافظة كفر الشيخ، بين أهله.</p>
+    <h4 class="bsub">طلب العلم</h4>
+    <p class="btxt">ثم أخذ في طلب العلم على أيدي نخبة من أهل العلم، تتلمذ عليهم وأخذ عنهم، وهم المشايخ المذكورون في هذه الصفحة، وكان ألزمهم له فضيلة الشيخ وحيد بالي، فقد صحبه في أكثر دروسه وفي كثير من بعثاته الدعوية.</p>
+    <h4 class="bsub">الدعوة والتعليم</h4>
+    <p class="btxt">وقد جعل همّه بعد ذلك تعليم الناس ونشر العلم، فقام على خطبة الجمعة، وأخذ يدرس الدروس الأسبوعية، ويشرح الكتب العلمية في المساجد.</p>
+    <h4 class="bsub">التأليف</h4>
+    <p class="btxt">ويجمع إلى التعليم التأليف، وله مؤلفات ورسائل صادرة عن دار ابن رجب.</p>
     <div class="bh" style="margin-top:18px"><h2>مشايخه</h2></div>
     <ul class="list" data-list="sheikhs">
       <li><div><b>الشيخ أبو إسحاق الحويني (رحمه الله)</b></div></li>
