@@ -296,6 +296,12 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
 
 /* ===== سطور التوفر تحت كل كتاب ===== */
 .bk .av{margin-top:7px;font-size:10.5px;color:#1E6B3A;line-height:1.7}
+.bk a.av{display:inline-block;border-bottom:1px solid rgba(30,107,58,.55);padding-bottom:1px;transition:border-color .15s}
+.bk a.av svg{width:9px;height:9px;margin-inline-start:3px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)}
+.bk a.av:hover{border-bottom-color:currentColor}
+.bk a.av:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+html[data-theme="dark"] .bk a.av{border-bottom-color:rgba(111,208,140,.55)}
+html[data-theme="dark"] .bk a.av:hover{border-bottom-color:currentColor}
 .bk .soon{margin-top:2px;font-size:9px;color:#A32118;line-height:1.7}
 
 /* ===== عدّاد نص الخطبة القادمة ===== */
@@ -779,7 +785,7 @@ html[data-theme="dark"] .portrait{border-color:var(--gold);background:var(--card
 </div></section><main class="wrap sec">
  <section class="box">
   <div class="bh"><h2>الكتب والرسائل</h2><span style="font-size:10.5px;color:#7A6152">٥ إصدارات</span></div>
-  <div class="grid3 books" data-list="books"><div class="bk"><div class="cov"><img src="img/covers/badaya.webp" alt="غلاف كتاب أدلة بداية المتفقه" loading="lazy"></div><h5>أدلة بداية المتفقه</h5><div class="mt">مجلد واحد</div><div class="av">متاح حاليًا في دار ابن رجب</div><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/ithaf.webp" alt="غلاف كتاب إتحاف ذوي العقول الرشيدة" loading="lazy"></div><h5>إتحاف ذوي العقول الرشيدة</h5><div class="mt">شرح البداية في العقيدة</div><div class="av">متاح حاليًا في دار ابن رجب</div><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/ghayah.webp" alt="غلاف كتاب غاية المأمول" loading="lazy"></div><h5>غاية المأمول</h5><div class="mt">شرح البداية في الأصول</div><div class="av">متاح حاليًا في دار ابن رجب</div><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/rawda.webp" alt="غلاف كتاب روضة المتنزه" loading="lazy"></div><h5>روضة المتنزه</h5><div class="mt">شرح بداية المتفقه — ٤ مجلدات</div><div class="av">متاح حاليًا في دار ابن رجب</div><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/zad.webp" alt="غلاف كتاب زاد السالكين" loading="lazy"></div><h5>زاد السالكين</h5><div class="mt">مجلدان</div><div class="av">متاح حاليًا في دار ابن رجب</div><div class="soon">يُتاح قريبًا بصيغة PDF</div></div></div>
+  <div class="grid3 books" data-list="books"><div class="bk"><div class="cov"><img src="img/covers/badaya.webp" alt="غلاف كتاب أدلة بداية المتفقه" loading="lazy"></div><h5>أدلة بداية المتفقه</h5><div class="mt">مجلد واحد</div><a class="av" href="https://ibnragb.com/" target="_blank" rel="noopener">متاح حاليًا في دار ابن رجب<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M16 8h-6M16 8v6"/></svg></a><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/ithaf.webp" alt="غلاف كتاب إتحاف ذوي العقول الرشيدة" loading="lazy"></div><h5>إتحاف ذوي العقول الرشيدة</h5><div class="mt">شرح البداية في العقيدة</div><a class="av" href="https://ibnragb.com/" target="_blank" rel="noopener">متاح حاليًا في دار ابن رجب<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M16 8h-6M16 8v6"/></svg></a><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/ghayah.webp" alt="غلاف كتاب غاية المأمول" loading="lazy"></div><h5>غاية المأمول</h5><div class="mt">شرح البداية في الأصول</div><a class="av" href="https://ibnragb.com/" target="_blank" rel="noopener">متاح حاليًا في دار ابن رجب<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M16 8h-6M16 8v6"/></svg></a><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/rawda.webp" alt="غلاف كتاب روضة المتنزه" loading="lazy"></div><h5>روضة المتنزه</h5><div class="mt">شرح بداية المتفقه — ٤ مجلدات</div><a class="av" href="https://ibnragb.com/" target="_blank" rel="noopener">متاح حاليًا في دار ابن رجب<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M16 8h-6M16 8v6"/></svg></a><div class="soon">يُتاح قريبًا بصيغة PDF</div></div><div class="bk"><div class="cov"><img src="img/covers/zad.webp" alt="غلاف كتاب زاد السالكين" loading="lazy"></div><h5>زاد السالكين</h5><div class="mt">مجلدان</div><a class="av" href="https://ibnragb.com/" target="_blank" rel="noopener">متاح حاليًا في دار ابن رجب<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M16 8h-6M16 8v6"/></svg></a><div class="soon">يُتاح قريبًا بصيغة PDF</div></div></div>
  </section>
 </main></div>
 <div class="page" id="fatwa"><section class="pghead"><div class="wrap">
@@ -914,7 +920,7 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
         box.innerHTML = b.map(function (x) {
           return '<div class="bk"><div class="cov"><img src="' + esc(x.cover) + '" alt="' + esc(x.alt || x.title) + '" loading="lazy"></div><h5>' + esc(x.title) + '</h5>' +
             (x.meta ? '<div class="mt">' + esc(x.meta) + '</div>' : '') +
-            '<div class="av">متاح حاليًا في دار ابن رجب</div><div class="soon">يُتاح قريبًا بصيغة PDF</div></div>';
+            '<a class="av" href="https://ibnragb.com/" target="_blank" rel="noopener">متاح حاليًا في دار ابن رجب<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M16 8h-6M16 8v6"/></svg></a><div class="soon">يُتاح قريبًا بصيغة PDF</div></div>';
         }).join('');
       }
     },
