@@ -300,6 +300,12 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
 .list .live{flex:0 0 auto;font-family:'Changa';font-weight:600;font-size:8.5px;color:var(--wine);border:1px solid var(--gold2);border-radius:6px;padding:4px 7px;text-decoration:none}
 .list .lks{display:flex;gap:4px;flex-wrap:wrap;flex:0 0 auto;justify-content:flex-end;max-width:46%}
 .list .lks .live{font-size:7.5px;padding:3px 5px}
+.list li.khmore{justify-content:center;border-bottom:none;padding-top:14px}
+.list button.live,.morewrap button.live{background:transparent;cursor:pointer;font-family:'Changa','Segoe UI',Tahoma,sans-serif}
+.morewrap button.live{font-weight:600;font-size:9px;color:var(--wine);border:1px solid var(--gold2);border-radius:6px;padding:5px 10px;background:transparent}
+html[data-theme="dark"] .morewrap button.live{color:var(--gold);border-color:var(--gold2)}
+.morewrap{display:flex;justify-content:center;padding-top:16px}
+.list button.live:focus-visible,.morewrap button.live:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .d.on em{color:#E7C77E}
 
 /* ===== مؤلفات الشيخ في الرئيسية ===== */
@@ -726,10 +732,13 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  <section class="box">
   <div class="bh"><h2>أحدث الخطب</h2><a href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
   <ul class="list" data-list="khutub">
-    <li><div><b>جبر الخواطر</b><span>خطبة جمعة يوم الجمعة ١٨ ديسمبر ٢٠٢٦ • فيديو</span></div></li>
-    <li><div><b>تربية الأبناء بين الشبهات والشهوات</b><span>خطبة جمعة يوم الجمعة ١١ ديسمبر ٢٠٢٦ • ٣٣:٤٥</span></div></li>
-    <li><div><b>كيف تربي ابناءك</b><span>خطبة جمعة يوم الجمعة ٢٠ نوفمبر ٢٠٢٦ • ٣٢:٤٤</span></div></li>
-    <li><div><b>قصة صاحب الحديقة</b><span>خطبة جمعة يوم الجمعة ١٣ نوفمبر ٢٠٢٦ • ٣٥:٣٣</span></div></li>
+    <li><div><b>جبر الخواطر</b><span>خطبة جمعة يوم الجمعة ١٨ ديسمبر ٢٠٢٦ • فيديو + صوت + نص</span></div><a class="live" href="https://t.me/ayman0mousa/7679" target="_blank" rel="noopener">فيديو</a></li>
+    <li><div><b>تربية الأبناء بين الشبهات والشهوات</b><span>خطبة جمعة يوم الجمعة ١١ ديسمبر ٢٠٢٦ • فيديو ٣٣:٤٥ + نص</span></div><a class="live" href="https://t.me/ayman0mousa/7588" target="_blank" rel="noopener">فيديو</a></li>
+    <li><div><b>آداب الطريق</b><span>خطبة جمعة يوم الجمعة ٤ ديسمبر ٢٠٢٦ • فيديو</span></div><a class="live" href="https://t.me/ayman0mousa/7550" target="_blank" rel="noopener">فيديو</a></li>
+    <li><div><b>تأملات من حادثة الوراق</b><span>خطبة جمعة يوم الجمعة ٢٧ نوفمبر ٢٠٢٦ • فيديو + نص</span></div><a class="live" href="https://t.me/ayman0mousa/7494" target="_blank" rel="noopener">فيديو</a></li>
+    <li><div><b>كيف تربي ابناءك</b><span>خطبة جمعة يوم الجمعة ٢٠ نوفمبر ٢٠٢٦ • ٣٢:٤٤</span></div><a class="live" href="https://t.me/ayman0mousa/7400" target="_blank" rel="noopener">صوت</a></li>
+    <li><div><b>قصة صاحب الحديقة</b><span>خطبة جمعة يوم الجمعة ١٣ نوفمبر ٢٠٢٦ • ٣٥:٣٣</span></div><a class="live" href="https://t.me/ayman0mousa/7332" target="_blank" rel="noopener">صوت</a></li>
+    <li><div><b>الاستعداد لرمضان</b><span>خطبة جمعة يوم الجمعة ٦ نوفمبر ٢٠٢٦ • صوت</span></div><a class="live" href="https://t.me/ayman0mousa/7323" target="_blank" rel="noopener">صوت</a></li>
     </ul>
  </section>
  <section class="box" style="margin-top:16px">
@@ -821,12 +830,27 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  <div class="ft2"><span class="n">آخر مجلس: ٤١</span><a class="b2" href="https://t.me/ayman0mousa/7664" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
  <div class="bd"><b>شرح العقيدة الوسطية</b>
  <div class="ft2"><span class="n">آخر مجلس: ٦</span><a class="b2" href="https://t.me/ayman0mousa/7622" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
+ <div class="bd"><b>الإيمان باليوم الآخر والإيمان بالقدر</b><div class="mos">سلسلة صوتية — المجالس ١٠٢–١٠٧</div>
+ 
+ <div class="ft2"><span class="n">آخر مجلس: ١٠٧</span><a class="b2" href="https://t.me/ayman0mousa/7620" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
+ <div class="bd"><b>لو عرفوه لأحبوه — شرح الخلاصة البهية</b><div class="mos">شرح الخلاصة البهية في ترتيب أحداث السيرة النبوية</div>
+ 
+ <div class="ft2"><span class="n">آخر مجلس: ٢١</span><a class="b2" href="https://t.me/ayman0mousa/7483" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
+ <div class="bd"><b>وصية «لا تغضب»</b><div class="mos">من وصايا النبي ﷺ</div>
+ 
+ <div class="ft2"><span class="n">٤ حلقات</span><a class="b2" href="https://t.me/ayman0mousa/7583" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
+ <div class="bd"><b>فقه البقالات والسوبر ماركت</b><div class="mos">الحلقة ١ على يوتيوب • ٢–٤ على التليجرام</div>
+ 
+ <div class="ft2"><span class="n">٤ حلقات</span><a class="b2" href="https://t.me/ayman0mousa/7612" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
+ <div class="bd"><b>الإشارات المفيدة في علم العقيدة</b><div class="mos">سلسلة صوتية — علامات الساعة الكبرى</div>
+ 
+ <div class="ft2"><span class="n">على يوتيوب</span><a class="b2" href="https://www.youtube.com/watch?v=PZH8VxNXy0Y" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div><div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>
  <div class="bd"><b>أمهات المؤمنين</b><div class="mos">سلسلة صوتية — الحلقة ١: خديجة بنت خويلد</div>
  <div class="ft2"><span class="n">على يوتيوب</span><a class="b2" href="https://www.youtube.com/watch?v=Vben3TuPz-E" target="_blank" rel="noopener">الاستماع للسلسلة</a></div></div></div></div>
  </section>
  <section class="box" style="margin-top:16px">
   <div class="bh"><h2>حلقات السلسلة</h2><a href="https://t.me/ayman0mousa" target="_blank" rel="noopener">كل الحلقات ←</a><a href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">يوتيوب ←</a></div>
-  <ul class="list" data-list="episodes"><li><div><b>الفقه الميسر — فقه المعاملات (٨)</b><span>٢٣ ديسمبر ٢٠٢٦ • مسجد الأنوار المحمدية</span></div></li><li><div><b>إتحاف ذوي العقول الرشيدة — ٤١</b><span>١٨ ديسمبر ٢٠٢٦ • البداية في العقيدة</span></div></li><li><div><b>تمام المنة — المجلس ٧١</b><span>١٨ ديسمبر ٢٠٢٦ • باب صلاة الجمعة ٢</span></div></li><li><div><b>حلية طالب العلم — المجلس ٢٧</b><span>١٧ ديسمبر ٢٠٢٦</span></div></li><li><div><b>الإفصاح عن معاني الصحاح — ١٤١</b><span>١٧ ديسمبر ٢٠٢٦</span></div></li><li><div><b>جامع أحكام النساء — المجلس ٤٦</b><span>١٥ ديسمبر ٢٠٢٦ • بث مباشر</span></div><span class="ltag">بث مباشر</span></li></ul>
+  <ul class="list" data-list="episodes"><li><div><b>الفقه الميسر — فقه المعاملات (٨)</b><span>٢٣ ديسمبر ٢٠٢٦ • مسجد الأنوار المحمدية</span></div></li><li><div><b>إتحاف ذوي العقول الرشيدة — ٤١</b><span>١٨ ديسمبر ٢٠٢٦ • البداية في العقيدة</span></div></li><li><div><b>تمام المنة — المجلس ٧١</b><span>١٨ ديسمبر ٢٠٢٦ • باب صلاة الجمعة ٢</span></div></li><li><div><b>حلية طالب العلم — المجلس ٢٧</b><span>١٧ ديسمبر ٢٠٢٦</span></div></li><li><div><b>الإفصاح عن معاني الصحاح — ١٤١</b><span>١٧ ديسمبر ٢٠٢٦</span></div></li><li><div><b>جامع أحكام النساء — المجلس ٤٦</b><span>١٥ ديسمبر ٢٠٢٦ • بث مباشر</span></div><span class="ltag">بث مباشر</span></li><li><div><b>الإيمان بالقدر — المجلس ١٠٧</b><span>١٤ ديسمبر ٢٠٢٦ • الإيمان باليوم الآخر والقدر</span></div></li><li><div><b>فقه البقالات والسوبر ماركت (٤)</b><span>١٤ ديسمبر ٢٠٢٦</span></div></li><li><div><b>وصية «لا تغضب» (٣)</b><span>١٠ ديسمبر ٢٠٢٦ • من وصايا النبي ﷺ</span></div></li><li><div><b>السيرة النبوية — المجلس ٢١</b><span>٣ ديسمبر ٢٠٢٦ • لو عرفوه لأحبوه</span></div></li></ul>
  </section>
 </main></div>
 <div class="page" id="books"><section class="pghead"><div class="wrap">
@@ -1109,14 +1133,17 @@ var Hijri = (function () {
       }).join('');
     },
     'sharh': function (box) {
-      box.innerHTML = (D.sharh || []).map(function (s) {
+      var A = D.sharh || [], open = !!window.__sharhOpen, n = A.length;
+      box.innerHTML = A.map(function (s, i) {
         var u = s.url && s.url !== '#' ? '<a class="b2" href="' + esc(s.url) + '" target="_blank" rel="noopener">الاستماع للسلسلة</a>' : '<span class="b2">الاستماع للسلسلة</span>';
-        return '<div class="sc"><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>' +
+        return '<div class="sc"' + (i >= 6 && !open ? ' style="display:none"' : '') + '><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>' +
           '<div class="bd"><b>' + esc(s.title) + '</b>' +
           (s.mosque ? '<div class="mos">' + esc(s.mosque) + '</div>' : '') +
           (s.description ? '<p>' + esc(s.description) + '</p>' : '') +
           '<div class="ft2"><span class="n">' + esc(s.lectures) + '</span>' + u + '</div></div></div>';
-      }).join('');
+      }).join('') + (n > 6 ? '<div class="morewrap"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></div>' : '');
+      var b = box.querySelector('.morewrap button');
+      if (b) b.addEventListener('click', function () { window.__sharhOpen = !window.__sharhOpen; R['sharh'](box); });
     },
     'days': function (box) {
       var L = D.lessons; if (!L || !L.days) return;
@@ -1147,23 +1174,29 @@ var Hijri = (function () {
     'episodes': function (box) {
       var E = D.episodes || [];
       if (!E.length) return;
-      box.innerHTML = E.map(function (x) {
-        return '<li><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
+      var open = !!window.__epsOpen, n = E.length;
+      box.innerHTML = E.map(function (x, i) {
+        return '<li' + (i >= 5 && !open ? ' style="display:none"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
           (x.tag === 'مباشر' ? '<span class="ltag">بث مباشر</span>' : '') +
           (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cta || 'مباشر على التليجرام') + '</a>' : '') + '</li>';
-      }).join('');
+      }).join('') + (n > 5 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
+      var b = box.querySelector('.khmore button');
+      if (b) b.addEventListener('click', function () { window.__epsOpen = !window.__epsOpen; R['episodes'](box); });
     },
     'khutub': function (box) {
       var K = D.khutub; if (!K || !K.items) return;
-      box.innerHTML = K.items.map(function (x) {
+      var open = !!window.__khOpen, n = K.items.length;
+      box.innerHTML = K.items.map(function (x, i) {
         var lk = (x.links && x.links.length)
           ? '<span class="lks">' + x.links.map(function (l) {
               return '<a class="live" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>';
             }).join('') + '</span>'
           : (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cta || 'مباشر على التليجرام') + '</a>' : '');
-        return '<li><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
+        return '<li' + (i >= 3 && !open ? ' style="display:none"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
           (x.tag === 'مباشر' ? '<span class="ltag">بث مباشر</span>' : '') + lk + '</li>';
-      }).join('');
+      }).join('') + (n > 3 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
+      var btn = box.querySelector('.khmore button');
+      if (btn) btn.addEventListener('click', function () { window.__khOpen = !window.__khOpen; R['khutub'](box); });
     },
     'sheikhs': function (box) {
       var A = D.about; if (!A || !A.sheikhs) return;
