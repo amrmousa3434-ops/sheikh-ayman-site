@@ -301,6 +301,9 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
 .list .lks{display:flex;gap:4px;flex-wrap:wrap;flex:0 0 auto;justify-content:flex-end;max-width:46%}
 .list .lks .live{font-size:7.5px;padding:3px 5px}
 .list li.khmore{justify-content:center;border-bottom:none;padding-top:14px}
+.list li.kha{display:block}
+.list li.kha .lks{justify-content:flex-start;max-width:100%;margin-top:10px}
+.list li.kha .player{margin-top:12px}
 .list button.live,.morewrap button.live{background:transparent;cursor:pointer;font-family:'Changa','Segoe UI',Tahoma,sans-serif}
 .morewrap button.live{font-weight:600;font-size:9px;color:var(--wine);border:1px solid var(--gold2);border-radius:6px;padding:5px 10px;background:transparent}
 html[data-theme="dark"] .morewrap button.live{color:var(--gold);border-color:var(--gold2)}
@@ -1198,11 +1201,21 @@ var Hijri = (function () {
               return '<a class="live" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>';
             }).join('') + '</span>'
           : (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cta || 'مباشر على التليجرام') + '</a>' : '');
-        return '<li' + (i >= 3 && !open ? ' style="display:none"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
+        var pl = '';
+        if (x.audio) {
+          var tot = x.dur || '٠٠:٠٠';
+          pl = '<div class="player" data-p="kh' + i + '">' +
+               '<button class="pl-btn" type="button" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>' +
+               '<div class="track"><i></i><b></b></div>' +
+               '<div class="ptime" data-total="' + esc(tot) + '">٠٠:٠٠ / ' + esc(tot) + '</div></div>' +
+               '<audio id="audio-kh' + i + '" src="' + esc(x.audio) + '" preload="none"></audio>';
+        }
+        return '<li' + (i >= 3 && !open ? ' style="display:none"' : '') + (x.audio ? ' class="kha"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span>' + pl + '</div>' +
           (x.tag === 'مباشر' ? '<span class="ltag">بث مباشر</span>' : '') + lk + '</li>';
       }).join('') + (n > 3 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
       var btn = box.querySelector('.khmore button');
       if (btn) btn.addEventListener('click', function () { window.__khOpen = !window.__khOpen; R['khutub'](box); });
+      if (box.querySelector('[data-p]')) { try { players(); } catch (e) { /* لا مشغل */ } }
     },
     'sheikhs': function (box) {
       var A = D.about; if (!A || !A.sheikhs) return;
@@ -1386,6 +1399,7 @@ var Hijri = (function () {
 
   function players() {
     each('[data-p]', function (box) {
+      if (box.__pl) return; box.__pl = 1;
       var key = box.getAttribute('data-p');
       var a = document.getElementById('audio-' + key);
       if (!a) return;
