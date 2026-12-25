@@ -554,6 +554,28 @@ html[data-theme="dark"] .portrait{border-color:var(--gold);background:var(--card
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page.on{animation:none}}
 
+#streamblock{margin-top:2px}
+#streamblock .sday{margin-bottom:14px}
+#streamblock .sdh{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+#streamblock .sdh::after{content:'';flex:1;height:1px;background:var(--line)}
+#streamblock .sdh b{font-size:12.5px;color:var(--wine);font-weight:700}
+#streamblock .sit{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+#streamblock .snm{font-size:12.5px;font-weight:700;color:var(--ink);display:block;line-height:1.6}
+#streamblock .stm{font-size:11px;color:var(--mut)}
+#streamblock .sitact{display:flex;align-items:center;gap:22px;margin-top:10px;padding-inline-start:6px}
+#streamblock .slv{position:relative;display:inline-block;background:#8C2233;color:#FFF6E4;font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;text-decoration:none;line-height:1.4}
+#streamblock .scd{font-size:10.5px;color:var(--mut);white-space:nowrap}
+#streamblock .sit.live .slv{background:#177245;color:#fff}
+#streamblock .sit.live .slv::before,#streamblock .sit.live .slv::after{content:'';position:absolute;inset:-2px;border-radius:999px;border:2px solid #2FA765;animation:slvPulse 2.2s ease-out infinite;pointer-events:none}
+#streamblock .sit.live .slv::after{animation-delay:1.1s}
+#streamblock .sit.live .scd{color:#177245;font-weight:700}
+#streamblock .sit.ended .slv{background:transparent;color:var(--mut);border:1px solid var(--line);cursor:default}
+@keyframes slvPulse{0%{transform:scale(1);opacity:.85}70%{opacity:.3}100%{transform:scale(1.4);opacity:0}}
+html[data-theme="dark"] #streamblock .slv{background:#A62B3F}
+html[data-theme="dark"] #streamblock .sit.live .slv{background:#1B7F4C}
+html[data-theme="dark"] #streamblock .sit.live .scd{color:#5FD08C}
+html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;color:var(--mut);border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){#streamblock .sit.live .slv::before,#streamblock .sit.live .slv::after{animation:none;opacity:.25}}
 </style>
 </head>
 <body>
@@ -751,14 +773,9 @@ html{scroll-behavior:smooth}
     <b>موعد الدرس القادم</b>
     <span data-cd-name="next">—</span>
     <div class="left"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg> <span class="cd" data-cd="next">—</span><a class="live big" data-cd-href="next" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع على التليجرام</a></div>
-    <div class="thu">
-      <div class="trow"><span class="tl">الجمعة — بعد صلاة الفجر</span><em class="at" data-cd-at="fri-fajr"></em><span class="cd" data-cd="fri-fajr">—</span><a data-cd-href="fri-fajr" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع</a></div>
-      <div class="trow"><span class="tl">الجمعة — بعد صلاة العصر</span><em class="at" data-cd-at="fri-asr"></em><span class="cd" data-cd="fri-asr">—</span><a data-cd-href="fri-asr" href="https://youtu.be/SFopmtpbV1o" target="_blank" rel="noopener">الاستماع</a></div>
-      <div class="trow"><span class="tl">الخميس — بعد صلاة العصر</span><em class="at" data-cd-at="thu-asr"></em><span class="cd" data-cd="thu-asr">—</span><a data-cd-href="thu-asr" href="https://t.me/ayman0mousa/7681" target="_blank" rel="noopener">الاستماع</a></div>
-      <div class="trow"><span class="tl">الخميس — بعد صلاة العشاء</span><em class="at" data-cd-at="thu-isha"></em><span class="cd" data-cd="thu-isha">—</span><a data-cd-href="thu-isha" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع</a></div>
-      <div class="trow"><span class="tl">الإثنين — ٨:٠٠ م</span><em class="at" data-cd-at="mon"></em><span class="cd" data-cd="mon">—</span><a data-cd-href="mon" href="https://t.me/ayman0mousa/7621" target="_blank" rel="noopener">الاستماع</a></div>
-    </div>
   </div>
+  <noscript><p style="font-size:11.5px;color:#7A6152;line-height:2">جدول الدروس الأسبوعي: الإثنين ٨:٠٠ م — شرح جامع أحكام النساء • الخميس بعد صلاة العصر — شرح كتاب الفقه الميسر — فقه المعاملات • الخميس بعد صلاة العشاء — درس الخميس • الجمعة بعد صلاة الفجر — شرح كتاب سنن أبي داود • الجمعة بعد صلاة العصر — فقه البقالات والسوبر ماركت.</p></noscript>
+  <div id="streamblock"></div>
  </section>
  <section class="box" style="margin-top:16px">
   <div class="bh"><h2>دروس فقهية</h2></div>
@@ -838,32 +855,6 @@ html{scroll-behavior:smooth}
  <div class="two">
   <section class="box">
     <div class="bh"><h2>البث المباشر</h2></div>
-    <style>
-#streamblock{margin-top:2px}
-#streamblock .sday{margin-bottom:14px}
-#streamblock .sdh{display:flex;align-items:center;gap:10px;margin:0 0 8px}
-#streamblock .sdh::after{content:'';flex:1;height:1px;background:var(--line)}
-#streamblock .sdh b{font-size:12.5px;color:var(--wine);font-weight:700}
-#streamblock .sit{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;margin-bottom:8px}
-#streamblock .snm{font-size:12.5px;font-weight:700;color:var(--ink);display:block;line-height:1.6}
-#streamblock .stm{font-size:11px;color:var(--mut)}
-#streamblock .sitact{display:flex;align-items:center;gap:22px;margin-top:10px;padding-inline-start:6px}
-#streamblock .slv{position:relative;display:inline-block;background:#8C2233;color:#FFF6E4;font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;text-decoration:none;line-height:1.4}
-#streamblock .scd{font-size:10.5px;color:var(--mut);white-space:nowrap}
-#streamblock .sit.live .slv{background:#177245;color:#fff}
-#streamblock .sit.live .slv::before,#streamblock .sit.live .slv::after{content:'';position:absolute;inset:-2px;border-radius:999px;border:2px solid #2FA765;animation:slvPulse 2.2s ease-out infinite;pointer-events:none}
-#streamblock .sit.live .slv::after{animation-delay:1.1s}
-#streamblock .sit.live .scd{color:#177245;font-weight:700}
-#streamblock .sit.ended .slv{background:transparent;color:var(--mut);border:1px solid var(--line);cursor:default}
-@keyframes slvPulse{0%{transform:scale(1);opacity:.85}70%{opacity:.3}100%{transform:scale(1.4);opacity:0}}
-html[data-theme="dark"] #streamblock .slv{background:#A62B3F}
-html[data-theme="dark"] #streamblock .sit.live .slv{background:#1B7F4C}
-html[data-theme="dark"] #streamblock .sit.live .scd{color:#5FD08C}
-html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;color:var(--mut);border-color:var(--line)}
-@media (prefers-reduced-motion: reduce){#streamblock .sit.live .slv::before,#streamblock .sit.live .slv::after{animation:none;opacity:.25}}
-    </style>
-    <div id="streamblock"></div>
-    <noscript><p style="font-size:11.5px;color:#7A6152;line-height:2"><p id="streamtxt" style="font-size:11.5px;color:#7A6152;line-height:2">الدروس أسبوعيًا بالمسجد وعبر قناة التليجرام: الإثنين ٨:٠٠ م — شرح جامع أحكام النساء • الخميس بعد صلاة العصر — شرح كتاب الفقه الميسر — فقه المعاملات • الخميس بعد صلاة العشاء — درس الخميس • الجمعة بعد صلاة الفجر — شرح كتاب سنن أبي داود • الجمعة بعد صلاة العصر — فقه البقالات والسوبر ماركت.</p></noscript>
     <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">قناة التليجرام</a><a class="btn out" href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">يوتيوب</a><a class="btn wa" href="https://wa.me/201005313891" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3zm4.3 12.2c-.2.5-1.1 1-1.6 1-.4 0-.9 0-1.5-.2-2.6-.9-4.3-3.4-4.4-3.6-.2-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 1.4 1.1 1.7 1.2.2.1.4 0 .5-.1l.7-.8c.2-.2.3-.2.5-.1l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg> واتساب</a></div>
     <p class="wa-num">واتساب الشيخ: <span dir="ltr">٠١٠٠٥٣١٣٨٩١</span></p>
   </section>
@@ -1208,7 +1199,7 @@ var Hijri = (function () {
     ]
   };
   window.__SCHED = SCHED;
-  window.__SCHEDHELP = { cdText: cdText, nextOf: nextOf, curOf: curOf, cairoParts: cairoParts, lessonInstant: lessonInstant };
+  window.__SCHEDHELP = { cdText: cdText, nextOf: nextOf, curOf: curOf, cairoParts: cairoParts, lessonInstant: lessonInstant, cairoClock: cairoClock };
   var ARD = '٠١٢٣٤٥٦٧٨٩', PId = Math.PI, RAD = PId / 180, J1970 = 2440588, J2000 = 2451545, OBL = RAD * 23.4397;
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return ARD[+d]; }); }
   function toJulian(d) { return d.valueOf() / 86400000 - 0.5 + J1970; }
@@ -1647,11 +1638,15 @@ var Hijri = (function () {
     var now = Date.now();
     L.forEach(function (l) {
       var box = host.querySelector('.sit[data-sk="' + l.key + '"]'); if (!box) return;
-      var pill = box.querySelector('.slv'), cd = box.querySelector('.scd');
+      var pill = box.querySelector('.slv'), cd = box.querySelector('.scd'), tm = box.querySelector('.stm');
       var live = H.curOf(l, now) != null;
       var start = todayStart(l, now);
       var ended = !live && start != null && now >= start + DUR;
       box.className = 'sit' + (live ? ' live' : (ended ? ' ended' : ''));
+      if (l.solar) {
+        var shown = live ? H.curOf(l, now) : (start != null && now < start + DUR ? start : H.nextOf(l, now));
+        tm.textContent = l.label + (shown != null ? ' — ' + H.cairoClock(shown) : '');
+      }
       if (live) {
         cd.textContent = 'الآن';
         pill.textContent = 'مباشر';
