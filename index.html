@@ -1590,6 +1590,19 @@ var Hijri = (function () {
   window.addEventListener('load', function () { setTimeout(apply, 80); });
   apply();
 })();
+
+/* سطر «نص الخطبة كما أرسله صاحب الموقع» يظهر فقط لما يكون فيه نص خطبة فعلي */
+(function () {
+  function pdfNote() {
+    var line = document.querySelector('[data-t="khutub.upcoming.line"]');
+    var note = document.querySelector('[data-t="khutub.upcoming.note"]');
+    if (!line || !note) return;
+    note.style.display = line.textContent.trim() ? '' : 'none';
+  }
+  pdfNote();
+  window.addEventListener('hashchange', function () { setTimeout(pdfNote, 80); });
+  window.addEventListener('load', function () { setTimeout(pdfNote, 80); });
+})();
 </script>
 </body>
 </html>
