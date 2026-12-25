@@ -38,8 +38,13 @@ img{display:block}
 header{background:linear-gradient(180deg,#F8EFD9,#F3E7CE);border-bottom:3px solid var(--gold2);position:relative}
 header:before{content:"";position:absolute;inset:6px;border:1px solid rgba(176,138,62,.35);pointer-events:none}
 .hd{display:flex;align-items:center;gap:22px;min-height:96px;position:relative}
-.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.brand img{width:54px;height:54px;object-fit:contain}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;text-decoration:none;color:inherit;cursor:pointer}
+.brand .lg{position:relative;display:block;flex:0 0 auto;width:72px;height:72px}
+.brand .lg img{display:block;width:100%;height:100%;object-fit:contain}
+.brand .sh{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url(img/logo-gold-sm.webp) center/contain no-repeat;mask:url(img/logo-gold-sm.webp) center/contain no-repeat}
+.brand .sh:before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,#FFFFFF 45%,#FFF6D8 55%,rgba(255,255,255,0) 100%);transform:translateX(-170%) rotate(10deg);animation:lgShine 5s ease-in-out infinite}
+@keyframes lgShine{0%,72%{transform:translateX(-170%) rotate(10deg);opacity:0}76%{opacity:1}90%{transform:translateX(310%) rotate(10deg);opacity:1}95%,100%{transform:translateX(310%) rotate(10deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.brand .sh:before{animation:none;opacity:0}}
 .brand b{display:block;font-family:'Changa',sans-serif;font-weight:800;font-size:18px;color:var(--wine);line-height:1.3;padding-bottom:6px;border-bottom:2px solid var(--gold2)}
 .brand i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.18em;color:var(--gold);margin-top:6px}
 nav.main{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;flex-wrap:wrap}
@@ -180,7 +185,7 @@ nav.main a:not(.on):hover{background:rgba(176,138,62,.14)}
 /* footer */
 footer{background:linear-gradient(180deg,#5C1526,#4A1020);color:#F3E3C4;margin-top:34px;padding:26px 0 20px;border-top:3px solid var(--gold2)}
 footer .in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer .fb{display:flex;align-items:center;gap:12px}
+footer .fb{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;cursor:pointer}
 footer .fb img{width:44px;height:44px;object-fit:contain}
 footer .fb b{display:block;font-family:'Changa';font-weight:800;font-size:15px;color:#FBF1D8}
 footer .fb span{display:block;font-size:10px;color:#D8BC7E;margin-top:3px}
@@ -213,7 +218,7 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
  .socials a{width:19px;height:19px}
  .hd{height:auto;padding:10px 0;gap:8px;flex-wrap:wrap}
  .brand{order:1;flex:1 1 100%;gap:10px}
- .brand img{width:36px;height:36px}
+ .brand .lg{width:54px;height:54px}
  .brand b{font-size:15px;padding-bottom:4px}
  .brand i{font-size:8px;letter-spacing:.08em;margin-top:3px}
  .hdact{order:2;flex:1 1 auto;justify-content:flex-start;gap:6px}
@@ -552,13 +557,13 @@ html[data-theme="dark"] .portrait{border-color:var(--gold);background:var(--card
     <a target="_blank" rel="noopener" href="https://www.facebook.com/abw.mar.aymn.mwsy" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H9v3h2v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg></a>
     <a target="_blank" rel="noopener" href="https://www.instagram.com/aymanmousa.1" aria-label="إنستجرام"><svg viewBox="0 0 24 24"><path d="M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zm4 5a4 4 0 100 8 4 4 0 000-8zm5-2a1 1 0 100 2 1 1 0 000-2z"/></svg></a>
     <a target="_blank" rel="noopener" href="https://t.me/ayman0mousa" aria-label="تليجرام"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 3z"/></svg></a>
-    <a href="https://www.youtube.com/@ayman0mousa" aria-label="يوتيوب" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M10 8l6 4-6 4z"/></svg></a>
+    <a href="https://www.youtube.com/@ayman0mousa" aria-label="يوتيوب" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 5h10.8A4.6 4.6 0 0122 9.6v4.8a4.6 4.6 0 01-4.6 4.6H6.6A4.6 4.6 0 012 14.4V9.6A4.6 4.6 0 016.6 5zm3.4 4.1v5.8l5.2-2.9z"/></svg></a>
   </div>
   <div class="date"><svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 9h18M5 5h14v16H5z"/></svg> <span data-t="site.topbar.hijri">الخميس ١٤ رجب ١٤٤٨ هـ</span></div>
 </div></div>
 
 <header><div class="wrap hd">
-  <div class="brand"><img src="img/logo-gold-sm.webp" alt="شعار الشيخ"><div><b>الشيخ د. أيمن بن علي موسى</b><i>الموقع العلمي والدعوي الرسمي</i></div></div>
+  <a class="brand" href="#home" aria-label="الشيخ د. أيمن بن علي موسى — الصفحة الرئيسية"><span class="lg"><img src="img/logo-gold-sm.webp" alt="شعار الشيخ"><span class="sh"></span></span><div><b>الشيخ د. أيمن بن علي موسى</b><i>الموقع العلمي والدعوي الرسمي</i></div></a>
   <input type="checkbox" id="navt" class="navt"><label class="burger" for="navt" aria-label="القائمة">☰</label><nav class="main">
     <a class="on" href="#home">الرئيسية</a>
     <a href="#about">عن الشيخ</a>
@@ -845,13 +850,13 @@ html[data-theme="dark"] .portrait{border-color:var(--gold);background:var(--card
 
 <footer id="foot"><div class="wrap">
   <div class="in">
-    <div class="fb"><img src="img/logo-gold-sm.webp" alt=""><div><b>الشيخ د. أيمن بن علي موسى</b><span>الموقع العلمي والدعوي الرسمي</span></div></div>
+    <a class="fb" href="#home" aria-label="الشيخ د. أيمن بن علي موسى — الصفحة الرئيسية"><img src="img/logo-gold-sm.webp" alt=""><div><b>الشيخ د. أيمن بن علي موسى</b><span>الموقع العلمي والدعوي الرسمي</span></div></a>
     <div class="ln"><a href="#home">الرئيسية</a><a href="#about">عن الشيخ</a><a href="#fatwa">الفتاوى</a><a href="#contact">اتصل بنا</a></div>
     <div class="socials">
       <a target="_blank" rel="noopener" data-soc="facebook" href="https://www.facebook.com/abw.mar.aymn.mwsy"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H9v3h2v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg></a>
       <a target="_blank" rel="noopener" data-soc="instagram" href="https://www.instagram.com/aymanmousa.1"><svg viewBox="0 0 24 24"><path d="M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zm4 5a4 4 0 100 8 4 4 0 000-8zm5-2a1 1 0 100 2 1 1 0 000-2z"/></svg></a>
       <a target="_blank" rel="noopener" data-soc="telegram" href="https://t.me/ayman0mousa"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l5 2 2 6 3-4 5 3z"/></svg></a>
-      <a target="_blank" rel="noopener" data-soc="youtube" href="https://www.youtube.com/@ayman0mousa"><svg viewBox="0 0 24 24"><path d="M10 8l6 4-6 4z"/></svg></a>
+      <a target="_blank" rel="noopener" data-soc="youtube" href="https://www.youtube.com/@ayman0mousa"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 5h10.8A4.6 4.6 0 0122 9.6v4.8a4.6 4.6 0 01-4.6 4.6H6.6A4.6 4.6 0 012 14.4V9.6A4.6 4.6 0 016.6 5zm3.4 4.1v5.8l5.2-2.9z"/></svg></a>
     </div>
   </div>
   <div class="cp">جميع الحقوق محفوظة للموقع الرسمي لفضيلة الشيخ الدكتور أيمن بن علي موسى © ١٤٤٨ هـ — ٢٠٢٦ م</div>
@@ -1095,21 +1100,35 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
       var base = new Date(Date.UTC(p.y, p.m - 1, p.d + i));
       if (base.getUTCDay() !== l.dow) continue;
       var t = lessonInstant(l, base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate());
-      if (t + SCHED.durationMin * 60000 > now) return t;
+      if (t > now) return t;
     }
     return null;
+  }
+  function curOf(l, now) {
+    var p = cairoParts(new Date(now));
+    for (var i = 0; i < 8; i++) {
+      var base = new Date(Date.UTC(p.y, p.m - 1, p.d + i));
+      if (base.getUTCDay() !== l.dow) continue;
+      var t = lessonInstant(l, base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate());
+      if (t <= now && now < t + SCHED.durationMin * 60000) return t;
+    }
+    return null;
+  }
+  function dayGap(t, now) {
+    var a = cairoParts(new Date(now)), b = cairoParts(new Date(t));
+    return Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000);
   }
   function cdText(t, now) {
     if (t == null) return '—';
     if (now >= t) return 'جارٍ الآن';
-    var s = Math.floor((t - now) / 1000);
-    var d = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+    var s = Math.max(0, Math.floor((t - now) / 1000));
+    var d = dayGap(t, now), hh = Math.floor((s % 86400) / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
     if (d > 0) {
-      var nd = Math.round((t - now) / 86400000), w;
-      if (nd === 1) w = 'يوم';
-      else if (nd === 2) w = 'يومين';
-      else if (nd <= 10) w = arNum(nd) + ' أيام';
-      else w = arNum(nd) + ' يومًا';
+      var w;
+      if (d === 1) w = 'يوم واحد';
+      else if (d === 2) w = 'يومين';
+      else if (d <= 10) w = arNum(d) + ' أيام';
+      else w = arNum(d) + ' يومًا';
       return 'باقي ' + w;
     }
     return 'باقي ' + arNum(('0' + hh).slice(-2)) + ':' + arNum(('0' + mm).slice(-2)) + ':' + arNum(('0' + ss).slice(-2));
@@ -1154,10 +1173,8 @@ window.__SITE_DATA__ = {"site":{"brand":"الشيخ د. أيمن بن علي م�
     }
     each('[data-cd="pdf"]', function (e) { e.textContent = pdfOpen ? 'متاح الآن' : cdText(pdfT, now); });
     /* عدّاد خطبة الجمعة: الجمعة ١٢:٠٠ م بتوقيت القاهرة، ومدة الخطبة ٧٥ دقيقة */
-    var jt = nextOf({ dow: 5, h: 12, mi: 0 }, now);
-    var jtxt;
-    if (jt != null && now >= jt && now < jt + SCHED.durationMin * 60000) jtxt = 'الخطبة الآن';
-    else jtxt = cdText(jt, now);
+    var JL = { dow: 5, h: 12, mi: 0 };
+    var jtxt = curOf(JL, now) != null ? 'الخطبة الآن' : cdText(nextOf(JL, now), now);
     each('[data-cd="jumuah"]', function (e) { e.textContent = jtxt; });
     each('[data-pdf-live]', function (e) {
       if (pdfOpen) e.classList.add('live'); else e.classList.remove('live');
