@@ -196,6 +196,9 @@ html[data-theme="dark"] .pcard.pc2 .pc2-tg{color:var(--gold)}
 .next span{display:block;font-size:10.5px;color:var(--mut);margin-top:4px}
 .next .left{display:flex;align-items:center;gap:6px;font-family:'Stat';font-size:11.5px;color:var(--wine2);margin-top:8px}
 .next .left svg{width:11px;height:11px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.next .left{flex-wrap:wrap;row-gap:8px}
+.next .acts{display:inline-flex;align-items:center;gap:8px}
+.next .acts .icsbtn{min-height:0}
 .next .cd{font-family:'Changa';font-weight:800;color:var(--wine);display:inline-block;margin:0}
 .next .thu{margin-top:10px;border-top:1px dashed var(--gold2);padding-top:6px}
 .next .trow{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:10px;color:var(--mut);margin:0}
@@ -877,6 +880,8 @@ html[data-theme="dark"] .icsbtn{background:var(--wine2);border-color:var(--wine2
 }
 @media(max-width:760px){
  .icsbtn{min-height:40px;padding:0 10px;font-size:10px}
+ .next .acts{width:100%;gap:8px}
+ .next .acts>a{flex:1 1 0;justify-content:center;min-height:40px;display:inline-flex;align-items:center;padding:0 8px}
 }
 </style>
 </head>
@@ -1091,7 +1096,7 @@ html[data-theme="dark"] .icsbtn{background:var(--wine2);border-color:var(--wine2
   <div class="next">
     <b>موعد الدرس القادم</b>
     <span data-cd-name="next">—</span>
-    <div class="left"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg> <span class="cd" data-cd="next">—</span><a class="live big" data-cd-href="next" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع على التليجرام</a></div>
+    <div class="left"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg> <span class="cd" data-cd="next">—</span><span class="acts"><a class="live big" data-cd-href="next" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">الاستماع على التليجرام</a><a class="icsbtn" id="calnext" href="#" role="button" aria-label="أضف موعد الدرس القادم للتقويم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>أضف للتقويم</a></span></div>
   </div>
   <noscript><p style="font-size:11.5px;color:#7A6152;line-height:2">جدول الدروس الأسبوعي: الإثنين ٨:٠٠ م — شرح جامع أحكام النساء • الخميس بعد صلاة العصر — شرح كتاب الفقه الميسر — فقه المعاملات • الخميس بعد صلاة العشاء — درس الخميس • الجمعة بعد صلاة الفجر — شرح كتاب سنن أبي داود • الجمعة بعد صلاة العصر — فقه البقالات والسوبر ماركت.</p></noscript>
   <div id="streamblock"></div>
@@ -1455,12 +1460,12 @@ var Hijri = (function () {
       var A = D.sharh || [], open = !!window.__sharhOpen, n = A.length;
       box.innerHTML = A.map(function (s, i) {
         var u = s.url && s.url !== '#' ? '<a class="b2" href="' + esc(s.url) + '" target="_blank" rel="noopener">الاستماع للسلسلة</a>' : '<span class="b2">الاستماع للسلسلة</span>';
-        return '<div class="sc"' + (i >= 6 && !open ? ' style="display:none"' : '') + '><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>' +
+        return '<div class="sc"' + (i >= 4 && !open ? ' style="display:none"' : '') + '><div class="im"><img loading="lazy" src="img/sheikh-icon.jpg" alt=""></div>' +
           '<div class="bd"><b>' + esc(s.title) + '</b>' +
           (s.mosque ? '<div class="mos">' + esc(s.mosque) + '</div>' : '') +
           (s.description ? '<p>' + esc(s.description) + '</p>' : '') +
           '<div class="ft2"><span class="n">' + esc(s.lectures) + '</span>' + u + '</div></div></div>';
-      }).join('') + (n > 6 ? '<div class="morewrap"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></div>' : '');
+      }).join('') + (n > 4 ? '<div class="morewrap"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></div>' : '');
       var b = box.querySelector('.morewrap button');
       if (b) b.addEventListener('click', function () { window.__sharhOpen = !window.__sharhOpen; R['sharh'](box); });
     },
@@ -1483,20 +1488,23 @@ var Hijri = (function () {
     },
     'lesson-items': function (box) {
       var L = D.lessons; if (!L || !L.items) return;
-      box.innerHTML = L.items.map(function (x) {
-        return '<li><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
+      var open = !!window.__lesOpen, n = L.items.length;
+      box.innerHTML = L.items.map(function (x, i) {
+        return '<li' + (i >= 4 && !open ? ' style="display:none"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
           (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">مباشر على التليجرام</a>' : '') + '</li>';
-      }).join('');
+      }).join('') + (n > 4 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
+      var b = box.querySelector('.khmore button');
+      if (b) b.addEventListener('click', function () { window.__lesOpen = !window.__lesOpen; R['lesson-items'](box); });
     },
     'episodes': function (box) {
       var E = D.episodes || [];
       if (!E.length) return;
       var open = !!window.__epsOpen, n = E.length;
       box.innerHTML = E.map(function (x, i) {
-        return '<li' + (i >= 5 && !open ? ' style="display:none"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
+        return '<li' + (i >= 4 && !open ? ' style="display:none"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
           (x.tag === 'مباشر' ? '<span class="ltag">بث مباشر</span>' : '') +
           (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.cta || 'مباشر على التليجرام') + '</a>' : '') + '</li>';
-      }).join('') + (n > 5 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
+      }).join('') + (n > 4 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
       var b = box.querySelector('.khmore button');
       if (b) b.addEventListener('click', function () { window.__epsOpen = !window.__epsOpen; R['episodes'](box); });
     },
@@ -1518,9 +1526,9 @@ var Hijri = (function () {
                '<div class="ptime" data-total="' + esc(tot) + '">٠٠:٠٠ / ' + esc(tot) + '</div></div>' +
                '<audio id="audio-kh' + i + '" src="' + esc(x.audio) + '" preload="none"></audio>';
         }
-        return '<li' + (i >= 3 && !open ? ' style="display:none"' : '') + (x.audio ? ' class="kha"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span>' + pl + '</div>' +
+        return '<li' + (i >= 4 && !open ? ' style="display:none"' : '') + (x.audio ? ' class="kha"' : '') + '><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span>' + pl + '</div>' +
           (x.tag === 'مباشر' ? '<span class="ltag">بث مباشر</span>' : '') + lk + '</li>';
-      }).join('') + (n > 3 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
+      }).join('') + (n > 4 ? '<li class="khmore"><button class="live" type="button" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? 'عرض أقل' : 'عرض المزيد') + '</button></li>' : '');
       var btn = box.querySelector('.khmore button');
       if (btn) btn.addEventListener('click', function () { window.__khOpen = !window.__khOpen; R['khutub'](box); });
       if (box.querySelector('[data-p]')) { try { players(); } catch (e) { /* لا مشغل */ } }
@@ -1681,36 +1689,19 @@ var Hijri = (function () {
       location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(data);
     }
   }
+  /* زرار «أضف للتقويم» في بوكس «موعد الدرس القادم» بس (مش في كل صف) */
   function calendarBtns() {
-    var S = window.__SCHED;
-    if (!S || !S.lessons) return;
-    var rows = document.querySelectorAll('#durus .list li');
-    for (var i = 0; i < rows.length; i++) {
-      var li = rows[i];
-      if (li.getAttribute('data-ics') === '1') continue;
-      var b = li.querySelector('b'); if (!b) continue;
-      var title = (b.textContent || '').trim(); if (!title) continue;
-      var les = null, k;
-      for (k = 0; k < S.lessons.length; k++) {
-        if (title.indexOf(S.lessons[k].name) === 0) { les = S.lessons[k]; break; }
-      }
-      if (!les) continue;
-      var lks = li.querySelector('.lks');
-      if (!lks) continue;
-      var a = document.createElement('a');
-      a.className = 'icsbtn';
-      a.href = '#';
-      a.setAttribute('role', 'button');
-      a.setAttribute('aria-label', 'أضف «' + title + '» للتقويم');
-      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>أضف للتقويم';
-      (function (les2, title2) {
-        a.addEventListener('click', function (e) { e.preventDefault(); icsDownload(les2, title2); });
-      })(les, title);
-      lks.appendChild(a);
-      li.setAttribute('data-ics', '1');
-    }
+    var a = document.getElementById('calnext');
+    if (!a) return;
+    if (a.getAttribute('data-on') === '1') return;
+    a.setAttribute('data-on', '1');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var nx = window.__nextLesson;
+      if (!nx || !nx.les) return;
+      icsDownload(nx.les, nx.title);
+    });
   }
-
   function lists() {
     each('[data-list]', function (box) {
       var fn = R[box.getAttribute('data-list')];
@@ -1858,6 +1849,7 @@ var Hijri = (function () {
     });
     each('[data-cd="next"]', function (e) { e.textContent = cdText(best ? best.t : null, now); });
     if (best) {
+      window.__nextLesson = { les: best.l, title: best.l.name };
       each('[data-cd-name="next"]', function (e) { e.textContent = best.l.name + ' — ' + best.l.day + ' ' + best.l.label; });
       each('[data-cd-day="next"]', function (e) { e.textContent = best.l.day; });
       each('[data-cd-time="next"]', function (e) { e.textContent = best.l.label; });
