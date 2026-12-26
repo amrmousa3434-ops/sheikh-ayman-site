@@ -1472,7 +1472,7 @@ var Hijri = (function () {
         box.innerHTML = b.map(function (x) {
           return '<div class="bk"><div class="cov"><img src="' + esc(x.cover) + '" srcset="' + esc(x.cover) + ' 420w, ' + esc(x.coverLg || x.cover) + ' 760w" sizes=\"(min-width:1100px) 360px, (min-width:761px) 200px, 108px\" alt="' + esc(x.alt || x.title) + '" loading="lazy" decoding="async"></div><h5>' + esc(x.title) + '</h5>' +
             (x.meta ? '<div class="mt">' + esc(x.meta) + '</div>' : '') +
-            '<a class="av" href="' + esc(x.url || 'https://ibnragb.com/') + '" target="_blank" rel="noopener">متاح حاليًا في Dar Ibn Rajab</a><div class="soon">Coming soon in PDF</div></div>';
+            '<a class="av" href="' + esc(x.url || 'https://ibnragb.com/') + '" target="_blank" rel="noopener">Available now from Dar Ibn Rajab</a><div class="soon">Coming soon in PDF</div></div>';
         }).join('');
       }
     },
