@@ -614,6 +614,23 @@ html[data-theme="dark"] .cov.ph i{color:var(--mut)}
 html[data-theme="dark"] .d .jcd{color:var(--gold)}
 html[data-theme="dark"] .d.on .jcd{color:#FBF1D8}
 
+/* مقاسات مقروءة لجدول الدروس على الموبايل */
+@media(max-width:760px){
+  #durus .d em{font-size:11.5px;line-height:1.7}
+  #durus .d.off span{font-size:11px}
+  #durus .d .bdg{font-size:9px;padding:2px 5px}
+  #durus .d span.sub{font-size:10.5px}
+  #durus .d .live{font-size:10px;padding:3px 7px}
+  #durus .d .jcd{font-size:10px}
+  #durus .d .dlv{font-size:10.5px;padding:4px 11px}
+  #durus .next span{font-size:11.5px}
+  #durus .next .cd{font-size:11.5px}
+  #durus .next a.live.big{font-size:11px;padding:7px 14px}
+  #streamblock .scd{font-size:11.5px}
+  #streamblock .stm{font-size:11.5px}
+  #streamblock .slvl{font-size:11.5px}
+}
+
 /* زرار واتساب */
 .btn.wa svg{width:13px;height:13px;fill:#F5E3C0}
 @media(max-width:760px){.btn.wa{width:100%}}
@@ -982,7 +999,7 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
   <div class="morewrap"><button class="live" type="button" data-more="fatwas-faq" aria-expanded="false">عرض المزيد</button></div>
   </section>
   <section class="fvg" data-fg="2">
-  <header><h2>فتاوى متفرقة</h2><em>١١ سؤالاً</em></header>
+  <header><h2>فتاوى متفرقة</h2><em>١١ سؤالًا</em></header>
   <p class="fvsrc">من حلقة «مسائل مهمة لعامة الأمة» — <a href="https://youtu.be/JNvgyBqFzew" target="_blank" rel="noopener">مشاهدة الحلقة</a></p>
   <div class="faq" data-list="fatwas-faq2"></div>
   <div class="morewrap"><button class="live" type="button" data-more="fatwas-faq2" aria-expanded="false">عرض المزيد</button></div>
@@ -1018,7 +1035,7 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
 <footer id="foot"><div class="wrap">
   <div class="in">
     <a class="fb" href="#home" aria-label="الشيخ د. أيمن بن علي موسى — الصفحة الرئيسية"><img src="img/logo-gold-md.webp" alt=""><div><b>الشيخ د. أيمن بن علي موسى</b><span>الموقع العلمي والدعوي الرسمي</span></div></a>
-    <div class="ln"><a href="#home">الرئيسية</a><a href="#about">عن الشيخ</a><a href="#khutub">خطب الجمعة</a><a href="#durus">الدروس</a><a href="#sharh">شروحات الكتب</a><a href="#books">المؤلفات</a><a href="#fatwa">الفتاوى</a><a href="#contact">اتصل بنا</a></div>
+    <div class="ln"><a href="#home">الرئيسية</a><a href="#about">عن الشيخ</a><a href="#khutub">خطب الجمعة</a><a href="#durus">الدروس</a><a href="#sharh">شروحات الكتب</a><a href="#books">المؤلفات</a><a href="#fatwa">الفتاوى</a><a href="#contact">تواصل معنا</a></div>
     <div class="socials">
       <a target="_blank" rel="noopener" data-soc="facebook" href="https://www.facebook.com/abw.mar.aymn.mwsy"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H9v3h2v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg></a>
       <a target="_blank" rel="noopener" data-soc="instagram" href="https://www.instagram.com/aymanmousa.1"><svg viewBox="0 0 24 24"><path d="M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zm4 5a4 4 0 100 8 4 4 0 000-8zm5-2a1 1 0 100 2 1 1 0 000-2z"/></svg></a>
@@ -2065,7 +2082,9 @@ var Hijri = (function () {
   function pick(a) {
     var u = a.getAttribute('href'), t = a.getAttribute('data-find');
     closePop();
-    setTimeout(function () { reveal(u, t); }, 170);
+    /* لازم نفتح القسم الأول، وإلا العنصر بيكون مخفي ومش بنعرف نوصله */
+    if (u && u.charAt(0) === '#' && u.length > 1 && location.hash !== u) location.hash = u;
+    setTimeout(function () { reveal(u, t); }, 240);
   }
   function findEl(sec, title) {
     var cands = sec.querySelectorAll('summary,li,.sc,.bk,.pcard,h1,h2,h3,p,a,span'), best = null, bestLen = 1e9;
