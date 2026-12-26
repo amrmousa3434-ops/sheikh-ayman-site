@@ -817,6 +817,38 @@ html[data-theme="dark"] .shr-tg{background:rgba(34,158,217,.16);border-color:rgb
  #khutub .list .shr{width:33px;height:30px}
  .shr svg{width:13px;height:13px}
 }
+
+/* ===== أزرار الصف — الشكل (أ): خلفية ذهبية خفيفة + حواف ناعمة + أيقونة صغيرة ===== */
+#khutub .list .lks .live,#durus .list .lks .live,#sharh .list .lks .live{display:inline-flex;align-items:center;gap:5px;border-radius:10px;background:rgba(176,138,62,.11);border:1px solid rgba(176,138,62,.26);padding:6px 11px;font-size:10px;font-weight:700;color:var(--wine);text-decoration:none;line-height:1.5}
+#khutub .list .lks .live svg,#durus .list .lks .live svg,#sharh .list .lks .live svg{width:11px;height:11px;flex:0 0 auto;display:block}
+html[data-theme="dark"] #khutub .list .lks .live,html[data-theme="dark"] #durus .list .lks .live,html[data-theme="dark"] #sharh .list .lks .live{background:rgba(216,188,126,.12);border-color:rgba(216,188,126,.30);color:var(--gold2)}
+@media(min-width:761px){
+ #khutub .list .lks .live,#durus .list .lks .live,#sharh .list .lks .live{padding:7px 13px;font-size:11px}
+ #khutub .list .lks .live svg,#durus .list .lks .live svg,#sharh .list .lks .live svg{width:12px;height:12px}
+ #khutub .list .lks .live{font-size:12px;padding:8px 14px}
+}
+/* الموبايل: نفس شكل (أ) بمقاس دوس مريح — ٤٠ بكسل ارتفاع على الأقل، وسطر واحد */
+@media(max-width:760px){
+ #khutub .list .lks .live,#durus .list .lks .live,#sharh .list .lks .live{min-height:40px;padding:0 9px;font-size:10px;border-radius:9px;gap:4px}
+ #khutub .list .lks .live svg,#durus .list .lks .live svg,#sharh .list .lks .live svg{width:11px;height:11px}
+ .list .lks{gap:4px}
+ .list .lks .shr,#khutub .list .lks .shr{width:36px;height:36px;border-radius:9px}
+ .list .lks .shr svg{width:14px;height:14px}
+}
+
+/* ===== عدّاد الخطبة القادمة جوه كارت «خطبة الجمعة» — ديسكتوب بس ===== */
+.kcd{display:none}
+@media(min-width:761px){
+ #khcard .khc{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:6px 22px}
+ #khcard .khc .khh{grid-column:2;grid-row:1;align-self:end}
+ #khcard .khc .khf{grid-column:2;grid-row:2;align-self:start}
+ #khcard .khc .kcd{grid-column:1;grid-row:1 / span 2;display:flex;align-items:center;justify-content:space-around;gap:12px;padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(216,188,126,.10)}
+ .kcdl{font-family:'Changa';font-weight:800;font-size:10.5px;color:var(--gold);line-height:1.5;text-align:center;white-space:nowrap}
+ .kcdu{text-align:center;min-width:46px}
+ .kcdu b{display:block;font-family:'Changa';font-weight:800;font-size:23px;line-height:1.2;color:var(--wine)}
+ .kcdu i{display:block;font-style:normal;font-size:9.5px;color:var(--mut);margin-top:2px}
+ html[data-theme="dark"] .kcdu b{color:var(--gold2)}
+}
 </style>
 </head>
 <body>
@@ -980,6 +1012,12 @@ html[data-theme="dark"] .shr-tg{background:rgba(34,158,217,.16);border-color:rgb
   <div class="khc">
    <div class="khh"><b>الموعد الأسبوعي</b><span>كل جمعة بعد صلاة الظهر — <i class="kht" data-khut-time>١٢:٠٤ م</i></span></div>
    <div class="khf"><a class="khpill" href="https://t.me/ayman0mousa/7679" target="_blank" rel="noopener">مباشر</a></div>
+   <div class="kcd" id="kcd" aria-hidden="true">
+    <span class="kcdl">باقي على<br>الخطبة القادمة</span>
+    <span class="kcdu"><b data-kcd="d">—</b><i>يوم</i></span>
+    <span class="kcdu"><b data-kcd="h">—</b><i>ساعة</i></span>
+    <span class="kcdu"><b data-kcd="m">—</b><i>دقيقة</i></span>
+   </div>
   </div>
  </section>
  <section class="box">
@@ -1523,12 +1561,33 @@ var Hijri = (function () {
     }
   }
 
+  /* أيقونات صغيرة جوه أزرار الصف (فيديو / صوت / PDF / تليجرام) */
+  var IC = {
+    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h11v11h-11z"/><path d="M14.5 10.5l5.5-3v9l-5.5-3z"/></svg>',
+    audio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M15.5 9.5a3.5 3.5 0 010 5"/><path d="M18 7a7 7 0 010 10"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h7l4.5 4.5V21h-11.5z"/><path d="M13.5 3v4.5H18"/><path d="M9.5 13h5M9.5 16.5h3.5"/></svg>',
+    tg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3L19 19.2c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 12.9 3.2 11.5c-.9-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.8z"/></svg>'
+  };
+  function decorateBtns() {
+    var as = document.querySelectorAll('#khutub .list .lks a, #durus .list .lks a, #sharh .list .lks a');
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      if (a.className.indexOf('shr') >= 0) continue;
+      if (a.getAttribute('data-ic') === '1') continue;
+      var t = (a.textContent || '').trim();
+      var ic = /تليجرام/.test(t) ? IC.tg : (/PDF|نص/.test(t) ? IC.pdf : (/صوت|الاستماع/.test(t) ? IC.audio : IC.video));
+      a.insertAdjacentHTML('afterbegin', ic);
+      a.setAttribute('data-ic', '1');
+    }
+  }
+
   function lists() {
     each('[data-list]', function (box) {
       var fn = R[box.getAttribute('data-list')];
       if (fn) { try { fn(box); } catch (e) { /* يبقى المحتوى الثابت */ } }
     });
     try { shares(); } catch (e) { /* بدون أزرار مشاركة */ }
+    try { decorateBtns(); } catch (e) { /* بدون أيقونات */ }
   }
 
   /* أي إعادة رسم بعد كده (عرض المزيد / تغيير صفحة) بتضيف الأزرار تاني */
@@ -1537,7 +1596,7 @@ var Hijri = (function () {
     var t = null;
     var obs = new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = null; try { shares(); } catch (e) {} }, 120);
+      t = setTimeout(function () { t = null; try { shares(); } catch (e) {} try { decorateBtns(); } catch (e) {} }, 120);
     });
     var roots = document.querySelectorAll('#khutub .list, #durus .list, #sharh .list');
     for (var i = 0; i < roots.length; i++) obs.observe(roots[i], { childList: true, subtree: true });
@@ -2109,6 +2168,20 @@ var Hijri = (function () {
     }
     var kp = document.querySelector('#khcard .khpill');
     if (kp && kl) kp.className = 'khpill' + (H.curOf(kl, Date.now()) != null ? ' live' : '');
+    var kcd = document.getElementById('kcd');
+    if (kcd && kl) {
+      var kt2 = H.nextOf(kl, Date.now());
+      if (kt2 != null) {
+        var dif = Math.max(0, kt2 - Date.now());
+        var dd2 = Math.floor(dif / 86400000), hh2 = Math.floor(dif % 86400000 / 3600000), mm2 = Math.floor(dif % 3600000 / 60000);
+        var ARD = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
+        var put = function (k, v) {
+          var e = kcd.querySelector('[data-kcd="' + k + '"]'); if (!e) return;
+          e.textContent = String(v).replace(/[0-9]/g, function (d) { return ARD[+d]; });
+        };
+        put('d', dd2); put('h', hh2); put('m', mm2);
+      }
+    }
     var kts = document.querySelectorAll('[data-khut-time]');
     if (kl && kts.length) {
       var kt = H.nextOf(kl, Date.now());
