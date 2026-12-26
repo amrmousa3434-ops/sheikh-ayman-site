@@ -866,6 +866,18 @@ html[data-theme="dark"] #khutub .list .lks .live,html[data-theme="dark"] #durus 
 .pwab{flex:0 0 auto;font-family:'Changa';font-weight:800;font-size:12px;color:#3A1018;background:var(--gold2);border:none;border-radius:9px;padding:9px 14px;cursor:pointer}
 .pwax{flex:0 0 auto;background:transparent;border:none;color:#E3C98F;font-size:18px;line-height:1;padding:4px 6px;cursor:pointer}
 @media(min-width:761px){.pwa{display:none}}
+
+/* ===== زرار «أضف للتقويم» في صفحة الدروس ===== */
+.icsbtn{display:inline-flex;align-items:center;gap:5px;border-radius:10px;background:var(--wine);border:1px solid var(--wine);padding:6px 11px;font-family:'Changa';font-weight:800;font-size:10px;color:#FFF6E4;text-decoration:none;line-height:1.5;cursor:pointer}
+.icsbtn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:0 0 auto}
+html[data-theme="dark"] .icsbtn{background:var(--wine2);border-color:var(--wine2);color:#FFF6E4}
+@media(min-width:761px){
+ .icsbtn{padding:7px 13px;font-size:11px}
+ .icsbtn svg{width:12px;height:12px}
+}
+@media(max-width:760px){
+ .icsbtn{min-height:40px;padding:0 10px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -1027,10 +1039,10 @@ html[data-theme="dark"] #khutub .list .lks .live,html[data-theme="dark"] #durus 
  <section class="box" id="khcard">
   <div class="bh"><h2>خطبة الجمعة</h2></div>
   <div class="khc">
-   <div class="khh"><b>الموعد الأسبوعي</b><span>كل جمعة بعد صلاة الظهر — <i class="kht" data-khut-time>١٢:٠٤ م</i></span></div>
+   <div class="khh"><b>الموعد الأسبوعي</b><span>كل جمعة قبل صلاة الظهر — أذان الظهر <i class="kht" data-khut-time>١٢:٠٤ م</i></span></div>
    <div class="khf"><a class="khpill" href="https://t.me/ayman0mousa/7679" target="_blank" rel="noopener">مباشر</a></div>
    <div class="kcd" id="kcd" aria-hidden="true">
-    <span class="kcdl">باقي على<br>الخطبة القادمة</span>
+    <span class="kcdl">باقي على<br>صلاة الجمعة</span>
     <span class="kcdu"><b data-kcd="d">—</b><i>يوم</i></span>
     <span class="kcdu"><b data-kcd="h">—</b><i>ساعة</i></span>
     <span class="kcdu"><b data-kcd="m">—</b><i>دقيقة</i></span>
@@ -1604,6 +1616,101 @@ var Hijri = (function () {
     }
   }
 
+  /* ===== «أضف للتقويم»: ملف ICS من بيانات الدروس الحقيقية (نفس موعد الدرس القادم) ===== */
+  function icsPad(n) { return ('0' + n).slice(-2); }
+  function icsStamp(d) {
+    return d.getUTCFullYear() + icsPad(d.getUTCMonth() + 1) + icsPad(d.getUTCDate()) + 'T' +
+      icsPad(d.getUTCHours()) + icsPad(d.getUTCMinutes()) + '00Z';
+  }
+  function icsFold(line) {
+    var out = '', cur = '', bytes = 0, i, ch;
+    for (i = 0; i < line.length; i++) {
+      ch = line.charAt(i);
+      var b = encodeURIComponent(ch).replace(/%[0-9A-F]{2}/g, 'x').length;
+      if (bytes + b > 73) { out += cur + '\r\n '; cur = ''; bytes = 0; }
+      cur += ch; bytes += b;
+    }
+    return out + cur;
+  }
+  function icsBuild(les, title) {
+    var H = window.__SCHEDHELP, S = window.__SCHED;
+    if (!H || !S || !les) return null;
+    var t = H.nextOf(les, Date.now());
+    if (t == null) return null;
+    var dur = (S.durationMin || 75) * 60000;
+    var st = new Date(t), en = new Date(t + dur);
+    var url = les.url || location.origin + location.pathname + '#durus';
+    var desc = les.day + ' ' + les.label + ' — الدرس أسبوعي' + '\n' + url;
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Sheikh Ayman Mousa//Site//AR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:lesson-' + les.key + '-' + icsStamp(st) + '@amrmousa3434-ops.github.io',
+      'DTSTAMP:' + icsStamp(new Date()),
+      'DTSTART:' + icsStamp(st),
+      'DTEND:' + icsStamp(en),
+      'SUMMARY:' + title,
+      'DESCRIPTION:' + desc.replace(/\n/g, '\\n'),
+      'LOCATION:بث مباشر عبر قناة التليجرام',
+      'URL:' + url,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT60M',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:تذكير بعد ساعة: ' + title,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return lines.map(icsFold).join('\r\n') + '\r\n';
+  }
+  function icsDownload(les, title) {
+    var data = icsBuild(les, title);
+    if (!data) return;
+    var name = 'درس-' + (les.key || 'lesson') + '.ics';
+    try {
+      var blob = new Blob([data], { type: 'text/calendar;charset=utf-8' });
+      var u = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = u; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(u); if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
+    } catch (e) {
+      location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(data);
+    }
+  }
+  function calendarBtns() {
+    var S = window.__SCHED;
+    if (!S || !S.lessons) return;
+    var rows = document.querySelectorAll('#durus .list li');
+    for (var i = 0; i < rows.length; i++) {
+      var li = rows[i];
+      if (li.getAttribute('data-ics') === '1') continue;
+      var b = li.querySelector('b'); if (!b) continue;
+      var title = (b.textContent || '').trim(); if (!title) continue;
+      var les = null, k;
+      for (k = 0; k < S.lessons.length; k++) {
+        if (title.indexOf(S.lessons[k].name) === 0) { les = S.lessons[k]; break; }
+      }
+      if (!les) continue;
+      var lks = li.querySelector('.lks');
+      if (!lks) continue;
+      var a = document.createElement('a');
+      a.className = 'icsbtn';
+      a.href = '#';
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-label', 'أضف «' + title + '» للتقويم');
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>أضف للتقويم';
+      (function (les2, title2) {
+        a.addEventListener('click', function (e) { e.preventDefault(); icsDownload(les2, title2); });
+      })(les, title);
+      lks.appendChild(a);
+      li.setAttribute('data-ics', '1');
+    }
+  }
+
   function lists() {
     each('[data-list]', function (box) {
       var fn = R[box.getAttribute('data-list')];
@@ -1611,6 +1718,7 @@ var Hijri = (function () {
     });
     try { shares(); } catch (e) { /* بدون أزرار مشاركة */ }
     try { decorateBtns(); } catch (e) { /* بدون أيقونات */ }
+    try { calendarBtns(); } catch (e) { /* بدون أزرار تقويم */ }
   }
 
   /* أي إعادة رسم بعد كده (عرض المزيد / تغيير صفحة) بتضيف الأزرار تاني */
@@ -1619,7 +1727,7 @@ var Hijri = (function () {
     var t = null;
     var obs = new MutationObserver(function () {
       if (t) return;
-      t = setTimeout(function () { t = null; try { shares(); } catch (e) {} try { decorateBtns(); } catch (e) {} }, 120);
+      t = setTimeout(function () { t = null; try { shares(); } catch (e) {} try { decorateBtns(); } catch (e) {} try { calendarBtns(); } catch (e) {} }, 120);
     });
     var roots = document.querySelectorAll('#khutub .list, #durus .list, #sharh .list');
     for (var i = 0; i < roots.length; i++) obs.observe(roots[i], { childList: true, subtree: true });
@@ -1648,7 +1756,7 @@ var Hijri = (function () {
     ]
   };
   /* الخطبة مش درس: ليها مكانها في صفحة «خطب الجمعة»، بس وقتها لسه محسوب من الظهر */
-  SCHED.khutbah = { dow: 5, name: 'خطبة الجمعة', day: 'الجمعة', label: 'بعد صلاة الظهر', solar: 'dhuhr', url: 'https://t.me/ayman0mousa/7679' };
+  SCHED.khutbah = { dow: 5, name: 'خطبة الجمعة', day: 'الجمعة', label: 'قبل صلاة الظهر', solar: 'dhuhr', leadMin: 0, url: 'https://t.me/ayman0mousa/7679' };
   window.__SCHED = SCHED;
   window.__SCHEDHELP = { cdText: cdText, nextOf: nextOf, curOf: curOf, cairoParts: cairoParts, lessonInstant: lessonInstant, cairoClock: cairoClock };
   var ARD = '٠١٢٣٤٥٦٧٨٩', PId = Math.PI, RAD = PId / 180, J1970 = 2440588, J2000 = 2451545, OBL = RAD * 23.4397;
@@ -2195,6 +2303,7 @@ var Hijri = (function () {
     if (kcd && kl) {
       var kt2 = H.nextOf(kl, Date.now());
       if (kt2 != null) {
+        kt2 = kt2 - (kl.leadMin || 0) * 60000;
         var dif = Math.max(0, kt2 - Date.now());
         var dd2 = Math.floor(dif / 86400000), hh2 = Math.floor(dif % 86400000 / 3600000), mm2 = Math.floor(dif % 3600000 / 60000);
         var ARD = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
