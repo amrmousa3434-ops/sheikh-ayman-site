@@ -259,11 +259,14 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
  .search{display:none}
  .iconbtn{width:30px;height:30px}
  .burger{display:none}
- nav.main{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;overflow:visible;gap:6px;
-  justify-content:center;align-items:center;padding:10px 12px 2px;-webkit-overflow-scrolling:auto;scrollbar-width:none;scroll-behavior:auto}
+ nav.main{order:3;flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;
+  justify-content:flex-start;padding:6px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-behavior:smooth}
  nav.main::-webkit-scrollbar{display:none}
- nav.main a{flex:0 0 auto;font-size:11.5px;padding:7px 10px;border:1px solid var(--line);background:#FFFDF7}
+ nav.main a{flex:none;font-size:11.5px;padding:7px 11px;border:1px solid var(--line);background:#FFFDF7}
  nav.main a.on{border-color:var(--wine)}
+ nav.main.f-l{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px);mask-image:linear-gradient(to right,transparent 0,#000 22px)}
+ nav.main.f-r{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22px);mask-image:linear-gradient(to left,transparent 0,#000 22px)}
+ nav.main.f-l.f-r{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
  .hero{padding:22px 0 20px}
  .hero-arch{height:250px;opacity:.55}
  .hero h1{font-size:26px;line-height:1.5}
