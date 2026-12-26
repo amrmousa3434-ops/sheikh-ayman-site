@@ -283,8 +283,13 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
  .pdf .pt{flex:1 1 100%;width:100%}
  .pdf .pt b{font-size:12.5px}.pdf .pt i{font-size:10.5px;line-height:1.9}
  .three,.bottom,.two,.grid3,.grid2{grid-template-columns:1fr;gap:12px;margin-top:14px}
- .days{grid-template-columns:repeat(4,1fr)}
- .d b{font-size:9px}.d span{font-size:6.5px}
+ .days{grid-template-columns:repeat(2,1fr);gap:8px}
+ .d{padding:10px 8px}
+ .d:last-child{grid-column:1 / -1}
+ .d b{font-size:11px}
+ .d span{font-size:12px;line-height:1.7;margin-top:4px}
+ .days .d.off span{font-size:11px}
+ .d em{font-size:11.5px;margin-top:4px}
  .sharh{grid-template-columns:1fr}
  .sc{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
  .sc .im{width:74px;height:74px;flex:0 0 74px;border-radius:8px}
@@ -446,7 +451,7 @@ body:after{background:radial-gradient(640px 430px at 50% -8%,rgba(216,188,126,.2
 html[data-theme="dark"] .spop{box-shadow:0 22px 46px rgba(0,0,0,.55)}
 html[data-theme="dark"] .sbar input,html[data-theme="dark"] .sbar .sx{background:#241B1D;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .sitem:hover,html[data-theme="dark"] .sitem.on{background:rgba(216,188,126,.12)}
-html[data-theme="dark"] .sitem mark{background:rgba(216,188,126,.32);color:#fff}
+html[data-theme="dark"] .sitem mark{background:rgba(216,188,126,.85);color:#1A1414}
 html[data-theme="dark"] .hit{animation-name:hitfd}
 @keyframes hitfd{0%,55%{background:rgba(216,188,126,.22);box-shadow:0 0 0 2px rgba(216,188,126,.5)}100%{background:transparent;box-shadow:none}}
 .iconbtn.th-search{display:none}
@@ -457,6 +462,17 @@ html[data-theme="dark"] .hit{animation-name:hitfd}
  .slist{max-height:none;overflow:visible}
  .iconbtn.th-search{display:grid}
 }
+/* صف خطبة الجمعة في الدروس */
+.jkh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border:1px solid var(--gold2);border-radius:12px;background:rgba(216,188,126,.13)}
+.jkh-t b{display:block;font-family:'Changa',sans-serif;font-weight:800;font-size:13.5px;color:var(--wine)}
+.jkh-t span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.jkh-c{display:flex;align-items:center;gap:6px;background:var(--card);border:1px dashed var(--gold2);border-radius:99px;padding:5px 12px;flex:0 0 auto}
+.jkh-c svg{width:13px;height:13px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.jkh-c .cd{font-family:'Changa',sans-serif;font-weight:800;font-size:12px;color:var(--wine2);white-space:nowrap}
+html[data-theme="dark"] .jkh{background:rgba(216,188,126,.10)}
+html[data-theme="dark"] .jkh-c{background:#241B1D}
+html[data-theme="dark"] .jkh-c .cd{color:var(--gold)}
+@media(max-width:760px){.jkh{padding:11px 12px}.jkh-t b{font-size:13px}.jkh-t span{font-size:11px}}
 html[data-theme="dark"]{
   color-scheme:dark;
   --wine:#F2DFB8; --wine2:#E4C88F; --wine3:#C79A6A;
@@ -740,7 +756,6 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
       </div>
       <audio id="audio-home" preload="none"></audio>
       </div>
-      <div class="pc-ft"><span class="pc-cd" data-cd="jumuah">—</span><span class="pc-note">٣١:٣٤</span></div>
     </div>
   </div>
 
@@ -880,6 +895,10 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  <section class="box">
   <div class="bh"><h2>جدول الدروس الأسبوعية</h2><a href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
   <div class="days" data-list="days"><div class="d off"><b>السبت</b><span>لا يوجد درس</span></div><div class="d off"><b>الأحد</b><span>لا يوجد درس</span></div><div class="d on"><b>الإثنين</b><span>شرح جامع أحكام النساء</span><em>٨:٠٠ م</em></div><div class="d off"><b>الثلاثاء</b><span>لا يوجد درس</span></div><div class="d off"><b>الأربعاء</b><span>لا يوجد درس</span></div><div class="d on"><b>الخميس</b><span>درسان: بعد العصر وبعد العشاء</span></div><div class="d on"><b>الجمعة</b><span>٣ دروس: الفجر والخطبة والعصر</span></div></div>
+  <div class="jkh">
+    <div class="jkh-t"><b>خطبة الجمعة</b><span>كل جمعة • ١٢:٠٠ م بتوقيت القاهرة</span></div>
+    <div class="jkh-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg><span class="cd" data-cd="jumuah">—</span></div>
+  </div>
   <div class="next">
     <b>موعد الدرس القادم</b>
     <span data-cd-name="next">—</span>
@@ -1256,7 +1275,6 @@ var Hijri = (function () {
         return '<div class="d' + (d.state ? ' ' + esc(d.state) : '') + '">' +
           (d.badge ? '<i class="bdg">' + esc(d.badge) + '</i>' : '') +
           '<b>' + esc(d.name) + '</b><span>' + esc(d.text) + '</span>' +
-          (d.name === 'الجمعة' ? '<span class="cd jcd" data-cd="jumuah">—</span>' : '') +
           (d.text2 ? '<span class="sub">' + esc(d.text2) + '</span>' : '') +
           (d.time ? '<em>' + esc(d.time) + '</em>' : '') +
           (d.live ? '<a class="live" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">مباشر على التليجرام</a>' : '') + '</div>';
