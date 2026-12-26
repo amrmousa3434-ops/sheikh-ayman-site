@@ -930,7 +930,7 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  <section class="box" style="margin-top:16px">
   <div class="bh"><h2>أحدث الدروس</h2><a href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
   <ul class="list" data-list="lesson-items">
-    <li><div><b>شرح جامع أحكام النساء</b><span>الإثنين ٨:٠٠ م • المجلس ٤٦ • عبر قناة التليجرام</span></div><a class="live" href="https://t.me/ayman0mousa/7621" target="_blank" rel="noopener">مباشر على القناة</a></li><li><div><b>شرح كتاب الفقه الميسر — فقه المعاملات (٨)</b><span>الخميس بعد صلاة العصر</span></div><a class="live" href="https://t.me/ayman0mousa/7681" target="_blank" rel="noopener">مباشر على القناة</a></li><li><div><b>درس الخميس — بعد صلاة العشاء</b><span>يُنشر التسجيل على قناة التليجرام</span></div><a class="live" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">مباشر على القناة</a></li>
+    <li><div><b>شرح جامع أحكام النساء</b><span>الإثنين ٨:٠٠ م • المجلس ٤٦ • عبر قناة التليجرام</span></div><a class="live" href="https://t.me/ayman0mousa/7621" target="_blank" rel="noopener">مباشر على التليجرام</a></li><li><div><b>شرح كتاب الفقه الميسر — فقه المعاملات (٨)</b><span>الخميس بعد صلاة العصر</span></div><a class="live" href="https://t.me/ayman0mousa/7681" target="_blank" rel="noopener">مباشر على التليجرام</a></li><li><div><b>درس الخميس — بعد صلاة العشاء</b><span>يُنشر التسجيل على قناة التليجرام</span></div><a class="live" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">مباشر على التليجرام</a></li>
     </ul>
  </section>
 </main></div>
@@ -1299,7 +1299,7 @@ var Hijri = (function () {
       var L = D.lessons; if (!L || !L.items) return;
       box.innerHTML = L.items.map(function (x) {
         return '<li><div><b>' + esc(x.title) + '</b><span>' + esc(x.meta) + '</span></div>' +
-          (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">مباشر على القناة</a>' : '') + '</li>';
+          (x.url ? '<a class="live" href="' + esc(x.url) + '" target="_blank" rel="noopener">مباشر على التليجرام</a>' : '') + '</li>';
       }).join('');
     },
     'episodes': function (box) {
