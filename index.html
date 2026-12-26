@@ -630,10 +630,15 @@ html[data-theme="dark"] .d.on .jcd{color:#FBF1D8}
   #streamblock .stm{font-size:11.5px}
 }
 
-.khtime{font-size:11px;color:#7A6152;line-height:2;margin-top:6px}
-.khtime b{color:var(--wine2);font-weight:700}
-html[data-theme="dark"] .khtime{color:var(--mut)}
-html[data-theme="dark"] .khtime b{color:var(--gold)}
+.kht{font-style:normal;font-weight:800;color:var(--gold)}
+html[data-theme="dark"] .kht{color:#F0D9A2}
+.khpill{display:inline-block;background:#8C2233;color:#FFF6E4;font-size:11px;font-weight:700;padding:5px 15px;border-radius:999px;text-decoration:none;line-height:1.5}
+.khpill.live{background:#177245;color:#fff;position:relative}
+.khpill.live::before,.khpill.live::after{content:'';position:absolute;inset:-2px;border-radius:999px;border:2px solid #2FA765;animation:slvPulse 2.2s ease-out infinite;pointer-events:none}
+.khpill.live::after{animation-delay:1.1s}
+html[data-theme="dark"] .khpill{background:#A62B3F}
+html[data-theme="dark"] .khpill.live{background:#1B7F4C}
+@media (prefers-reduced-motion: reduce){.khpill.live::before,.khpill.live::after{animation:none;opacity:.25}}
 
 /* زرار واتساب */
 .btn.wa svg{width:13px;height:13px;fill:#F5E3C0}
@@ -859,6 +864,13 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
   <div class="crumbs"><a href="#home">الرئيسية</a> ← خطب الجمعة</div>
   <h1>خطب الجمعة</h1><p>نصوص وصوتيات خطب الجمعة</p>
 </div></section><main class="wrap sec">
+ <section class="box" id="khcard">
+  <div class="bh"><h2>خطبة الجمعة</h2></div>
+  <div class="khc">
+   <div class="khh"><b>الموعد الأسبوعي</b><span>كل جمعة بعد صلاة الظهر — <i class="kht" data-khut-time>١٢:٠٤ م</i></span></div>
+   <div class="khf"><a class="khpill" href="https://t.me/ayman0mousa/7679" target="_blank" rel="noopener">مباشر</a></div>
+  </div>
+ </section>
  <section class="box">
   <div class="bh"><h2>أحدث الخطب</h2><a href="https://www.youtube.com/@ayman0mousa" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
   <ul class="list" data-list="khutub">
@@ -880,7 +892,6 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
     <a class="btn rd" href="khutbah.pdf" target="_blank" rel="noopener">قراءة الخطبة PDF</a>
   </div>
   <p style="font-size:10px;color:#7A6152;margin-top:8px" data-t="khutub.upcoming.note">نص الخطبة كما أرسله صاحب الموقع، بدون أي إعادة تنسيق.</p>
-  <p class="khtime">كل جمعة بعد صلاة الظهر — <b data-khut-time>١٢:٠٤ م</b></p>
  </section>
  <section class="box" style="margin-top:16px">
   <div class="bh"><h2>خطب الجمعة — صوت</h2></div>
@@ -1925,6 +1936,8 @@ var Hijri = (function () {
       var t = H.nextOf(kl, Date.now());
       if (t != null) el.textContent = 'كل جمعة ' + H.cairoClock(t);
     }
+    var kp = document.querySelector('#khcard .khpill');
+    if (kp && kl) kp.className = 'khpill' + (H.curOf(kl, Date.now()) != null ? ' live' : '');
     var kts = document.querySelectorAll('[data-khut-time]');
     if (kl && kts.length) {
       var kt = H.nextOf(kl, Date.now());
