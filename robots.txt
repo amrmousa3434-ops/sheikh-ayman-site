@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amrmousa3434-ops.github.io/sheikh-ayman-site/sitemap.xml

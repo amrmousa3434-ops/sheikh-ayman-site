@@ -7,6 +7,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-v1-32.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-v1-180.png?v=1">
 <link rel="manifest" href="manifest.json">
+<link rel="alternate" hreflang="ar" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="x-default" href="./">
 <meta name="theme-color" content="#5C1526">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -489,6 +492,8 @@ html[data-theme="dark"]{
   --gold:#D8BC7E; --gold2:#A9863F; --gold3:#4A3A28;
   --ink:#F0E7DA; --mut:#D3C2AE; --line:#4A3638;
 }
+.langbtn{width:auto;min-width:34px;height:34px;padding:0 10px;font-family:'Changa',sans-serif;font-weight:800;font-size:12px;letter-spacing:0;text-decoration:none;line-height:1;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--gold2);color:var(--wine)}
+html[data-theme="dark"] .langbtn{color:var(--gold);border-color:rgba(216,188,126,.45)}
 html:not([data-theme="dark"]) .iconbtn.th-sun{display:none}
 html[data-theme="dark"] .iconbtn.th-moon{display:none}
 html[data-theme="dark"] body{background:var(--cream);color:var(--ink)}
@@ -910,6 +915,7 @@ html[data-theme="dark"] .icsbtn{background:var(--wine2);border-color:var(--wine2
   </nav>
   <div class="hdact">
     <div class="search"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104 10l5 5 1-1-5-5a6 6 0 00-5-9z"/></svg><input id="sq" type="search" placeholder="ابحث في الموقع..." autocomplete="off" aria-label="ابحث في الموقع"></div>
+    <a class="iconbtn langbtn" href="en/" id="langbtn" hreflang="en" lang="en" aria-label="English version" title="English version">EN</a>
     <button class="iconbtn th-search" type="button" id="sbtn" aria-label="بحث في الموقع" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6L20 20"/></svg></button>
     <button class="iconbtn th-moon" type="button" aria-label="الوضع الليلي" title="الوضع الليلي"><svg viewBox="0 0 24 24" style="fill:#B08A3E;stroke:none"><path d="M20.5 14.5A8.5 8.5 0 1110 3.2a6.8 6.8 0 0010.5 11.3z"/></svg></button>
     <button class="iconbtn th-sun" type="button" aria-label="الوضع النهاري" title="الوضع النهاري"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
@@ -2595,6 +2601,9 @@ var Hijri = (function () {
     });
   }
 })();
+</script>
+<script>/* language switch: keep the same page */
+(function(){var a=document.getElementById('langbtn');if(!a)return;function set(){a.href='en/'+(location.hash||'');}set();window.addEventListener('hashchange',set);})();
 </script>
 </body>
 </html>
