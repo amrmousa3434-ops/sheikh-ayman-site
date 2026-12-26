@@ -1650,7 +1650,7 @@ var Hijri = (function () {
     }
   }
 
-  /* ===== «أضف to your calendar»: ملف ICS من بيانات الدروس الحقيقية (نفس موعد الدرس القادم) ===== */
+  /* ===== «Add to calendar»: ملف ICS من بيانات الدروس الحقيقية (نفس موعد الدرس القادم) ===== */
   function icsPad(n) { return ('0' + n).slice(-2); }
   function icsStamp(d) {
     return d.getUTCFullYear() + icsPad(d.getUTCMonth() + 1) + icsPad(d.getUTCDate()) + 'T' +
@@ -1715,7 +1715,7 @@ var Hijri = (function () {
       location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(data);
     }
   }
-  /* زرار «أضف to your calendar» في صفوف المواعيد الWeeklyة (صف لكل يوم فيه درس) */
+  /* زرار «Add to calendar» في صفوف المواعيد الWeeklyة (صف لكل يوم فيه درس) */
   function icsMerge(list) {
     var out = null;
     for (var i = 0; i < list.length; i++) {
@@ -1745,8 +1745,8 @@ var Hijri = (function () {
       a.className = 'icsbtn';
       a.href = '#';
       a.setAttribute('role', 'button');
-      a.setAttribute('aria-label', 'Add ' + dayName + ' to your calendar');
-      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>أضف to your calendar';
+      a.setAttribute('aria-label', 'Add ' + dayName + ' to calendar');
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>Add to calendar';
       (function (ls) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
