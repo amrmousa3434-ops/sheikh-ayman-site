@@ -783,8 +783,13 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  .phd-row{gap:20px;align-items:flex-end}
  .phd-row a{width:auto;height:auto}
  .phd-row img{width:auto;height:200px;aspect-ratio:auto;object-fit:contain}
- #contact .two{align-items:start}
- #contact .two > .box{align-self:start;height:auto}
+ #contact .two{align-items:stretch}
+ #contact .two > .box{height:auto}
+ #contact .two > .box:nth-child(1){order:3;grid-column:1/-1}
+ #contact .two > .box:nth-child(2){order:1}
+ #contact .two > .box:nth-child(3){order:2}
+ #contact .two > .box:nth-child(1) .chbtns{max-width:820px;margin-left:auto;margin-right:auto}
+ @media(max-width:760px){#contact .two > .box:nth-child(3){margin-top:4px}}
  #contact .fsearch input{height:44px;font-size:13px;padding:10px 14px}
  #contact .fsearch textarea{font-size:13px;min-height:130px;padding:12px 14px}
  #contact .sec > .box{max-width:820px;margin-left:auto;margin-right:auto}
@@ -1114,14 +1119,15 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
     <a class="btn" id="qsend" style="width:100%;justify-content:center" href="#">إرسال</a>
     <p class="fnote" id="qmsg">سيفتح سؤالك في واتساب، وتضغط «إرسال» هناك.</p>
   </section>
- </div>
- <section class="box" style="margin-top:16px">
+ <section class="box" id="suggest">
   <div class="bh"><h2>اقتراحاتكم</h2></div>
   <p style="font-size:11.5px;color:#7A6152;line-height:2" data-t="contact.suggest.text">إن كان لديكم ملاحظة أو تعديل يجعل الموقع أفضل، فاكتبوه هنا.</p>
   <div class="fsearch" style="flex-direction:column"><textarea id="sgtext" rows="4" placeholder="اكتب اقتراحك"></textarea></div>
   <a class="btn" id="sgsend" style="width:100%;justify-content:center" href="#">إرسال</a>
   <p class="fnote" id="sgmsg">سيفتح اقتراحك في واتساب، وتضغط «إرسال» هناك.</p>
  </section>
+ </div>
+
 </main></div>
 
 <footer id="foot"><div class="wrap">
