@@ -1102,7 +1102,7 @@ html[data-theme="dark"] .icsbtn{background:var(--wine2);border-color:var(--wine2
   <div class="next">
     <b>Next lesson</b>
     <span data-cd-name="next">—</span>
-    <div class="left"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg> <span class="cd" data-cd="next">—</span><span class="acts"><a class="live big" data-cd-href="next" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">Listen on Telegram</a><a class="icsbtn" id="calnext" href="#" role="button" aria-label="أضف موعد الدرس القادم للتقويم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>أضف للتقويم</a></span></div>
+    <div class="left"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm1 5v4l3 2"/></svg> <span class="cd" data-cd="next">—</span><a class="live big" data-cd-href="next" href="https://t.me/ayman0mousa" target="_blank" rel="noopener">Listen on Telegram</a></div>
   </div>
   <noscript><p style="font-size:11.5px;color:#7A6152;line-height:2">Weekly lesson schedule: Monday 8:00 PM — Jami‘ Ahkam al-Nisa’ • Thursday after ‘Asr — al-Fiqh al-Muyassar • Thursday after ‘Isha — the Thursday lesson • Friday after Fajr — Sunan Abi Dawud • Friday after ‘Asr — Fiqh of Grocery Stores and Supermarkets.</p></noscript>
   <div id="streamblock"></div>
@@ -1695,18 +1695,59 @@ var Hijri = (function () {
       location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(data);
     }
   }
-  /* زرار «أضف للتقويم» في بوكس «موعد الدرس القادم» بس (مش في كل صف) */
+  /* زرار «أضف للتقويم» في صفوف المواعيد الأسبوعية (صف لكل يوم فيه درس) */
+  function icsMerge(list) {
+    var out = null;
+    for (var i = 0; i < list.length; i++) {
+      var one = icsBuild(list[i], list[i].name);
+      if (!one) continue;
+      if (!out) { out = one; continue; }
+      var a = one.indexOf('BEGIN:VEVENT'), b = one.indexOf('END:VEVENT');
+      if (a < 0 || b < 0) continue;
+      out = out.replace('END:VCALENDAR', one.slice(a, b + 10) + '\r\nEND:VCALENDAR');
+    }
+    return out;
+  }
   function calendarBtns() {
-    var a = document.getElementById('calnext');
-    if (!a) return;
-    if (a.getAttribute('data-on') === '1') return;
-    a.setAttribute('data-on', '1');
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var nx = window.__nextLesson;
-      if (!nx || !nx.les) return;
-      icsDownload(nx.les, nx.title);
-    });
+    var S = window.__SCHED;
+    if (!S || !S.lessons) return;
+    var rows = document.querySelectorAll('#durus .days .d');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row.getAttribute('data-ics') === '1') continue;
+      var dayEl = row.querySelector('b');
+      if (!dayEl) continue;
+      var dayName = (dayEl.textContent || '').trim();
+      var list = [];
+      for (var k = 0; k < S.lessons.length; k++) if (S.lessons[k].day === dayName) list.push(S.lessons[k]);
+      if (!list.length) continue;
+      var a = document.createElement('a');
+      a.className = 'icsbtn';
+      a.href = '#';
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-label', 'أضف مواعيد ' + dayName + ' للتقويم');
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4.5h14v16H5z"/><path d="M12 12.5v5M9.5 15h5"/></svg>أضف للتقويم';
+      (function (ls) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var data = icsMerge(ls);
+          if (!data) return;
+          var name = 'lesson-' + ls[0].key + '.ics';
+          try {
+            var blob = new Blob([data], { type: 'text/calendar;charset=utf-8' });
+            var u = URL.createObjectURL(blob);
+            var d = document.createElement('a');
+            d.href = u; d.download = name; d.style.display = 'none';
+            document.body.appendChild(d); d.click();
+            setTimeout(function () { URL.revokeObjectURL(u); if (d.parentNode) d.parentNode.removeChild(d); }, 2000);
+          } catch (err) {
+            location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(data);
+          }
+        });
+      })(list);
+      row.appendChild(a);
+      row.setAttribute('data-ics', '1');
+    }
   }
   function lists() {
     each('[data-list]', function (box) {
