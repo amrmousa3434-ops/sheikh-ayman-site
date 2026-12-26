@@ -2029,7 +2029,7 @@ var Hijri = (function () {
     setTimeout(function () { reveal(u, t); }, 170);
   }
   function findEl(sec, title) {
-    var cands = sec.querySelectorAll('summary,li,.sc,.bk,.pcard,h2,h3,p,a,span'), best = null, bestLen = 1e9;
+    var cands = sec.querySelectorAll('summary,li,.sc,.bk,.pcard,h1,h2,h3,p,a,span'), best = null, bestLen = 1e9;
     var nt = norm(title);
     for (var i = 0; i < cands.length; i++) {
       var raw = cands[i].textContent || '';
