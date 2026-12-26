@@ -1664,6 +1664,18 @@ var Hijri = (function () {
     navBox.classList.toggle('f-r', max > 6 && x > 6);
   }
   if (navBox) navBox.addEventListener('scroll', navEdge, { passive: true });
+  /* التنقل الداخلي ما يضيفش خطوات في تاريخ المتصفح: replaceState بدل الهاش العادي */
+  document.addEventListener('click', function (e) {
+    var a = e.target;
+    while (a && a !== document && a.tagName !== 'A') a = a.parentNode;
+    if (!a || a === document) return;
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) !== '#' || href.length < 2) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    e.preventDefault();
+    try { history.replaceState(null, '', href); } catch (err) { location.hash = href; }
+    route();
+  });
   window.addEventListener('hashchange', route);
   window.addEventListener('load', route);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', route);
