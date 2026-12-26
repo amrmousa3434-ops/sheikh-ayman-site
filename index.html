@@ -628,7 +628,6 @@ html[data-theme="dark"] .d.on .jcd{color:#FBF1D8}
   #durus .next a.live.big{font-size:11px;padding:7px 14px}
   #streamblock .scd{font-size:11.5px}
   #streamblock .stm{font-size:11.5px}
-  #streamblock .slvl{font-size:11.5px}
 }
 
 /* زرار واتساب */
@@ -688,9 +687,6 @@ html{scroll-behavior:smooth}
 #streamblock .sit.live .slv::after{animation-delay:1.1s}
 #streamblock .sit.live .scd{color:#177245;font-weight:700}
 #streamblock .sit.ended .slv{background:transparent;color:var(--mut);border:1px solid var(--line);cursor:default}
-#streamblock .slvl{display:none}
-#streamblock .sit.live .slvl{display:inline-block;margin-top:9px;padding-inline-start:6px;font-size:11.5px;font-weight:700;color:#177245;text-decoration:none;border-bottom:1px solid rgba(23,114,69,.45);line-height:1.9}
-html[data-theme="dark"] #streamblock .sit.live .slvl{color:#5FD08C;border-bottom-color:rgba(95,208,140,.45)}
 .days .d .dlv{display:none}
 .days .d.islive .dlv{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#FFF6E4;background:#177245;border-radius:999px;padding:4px 12px;text-decoration:none;line-height:1.6}
 html[data-theme="dark"] .days .d.islive .dlv{background:#1B7F4C;color:#fff}
@@ -1855,7 +1851,6 @@ var Hijri = (function () {
       html += '<div class="sit" data-sk="' + l.key + '">' +
         '<div class="sitmain"><b class="snm">' + l.name + '</b><span class="stm">' + l.label + '</span></div>' +
         '<div class="sitact"><a class="slv" href="' + l.url + '" target="_blank" rel="noopener" aria-label="' + l.name + ' — مباشر">مباشر</a><span class="scd">—</span></div>' +
-        '<a class="slvl" href="' + l.url + '" target="_blank" rel="noopener">دخول البث المباشر ←</a>' +
         '</div>';
     });
     html += '</div>';
@@ -1910,7 +1905,7 @@ var Hijri = (function () {
       var a = card.querySelector('.dlv');
       if (lv) {
         if (!a) { a = document.createElement('a'); a.className = 'dlv'; a.target = '_blank'; a.rel = 'noopener'; card.appendChild(a); }
-        a.setAttribute('href', lv.url); a.textContent = 'مباشر الآن ←';
+        a.setAttribute('href', lv.url); a.textContent = 'مباشر الآن';
         card.classList.add('islive');
       } else if (a) {
         a.parentNode.removeChild(a); card.classList.remove('islive');
