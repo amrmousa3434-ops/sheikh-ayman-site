@@ -6,6 +6,12 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-v1-32.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-v1-180.png?v=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5C1526">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الشيخ أيمن موسى">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>الموقع الرسمي لفضيلة الشيخ الدكتور أيمن بن علي موسى</title>
 <script>(function(){try{var s=localStorage.getItem("sheikh-theme");if(s==="dark"||(!s&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <style>
@@ -849,6 +855,17 @@ html[data-theme="dark"] #khutub .list .lks .live,html[data-theme="dark"] #durus 
  .kcdu i{display:block;font-style:normal;font-size:9.5px;color:var(--mut);margin-top:2px}
  html[data-theme="dark"] .kcdu b{color:var(--gold2)}
 }
+
+/* ===== شريط «أضف للشاشة الرئيسية» ===== */
+.pwa{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:10px;background:var(--wine);color:#FBF1D8;border-radius:14px;padding:11px 12px;box-shadow:0 14px 34px rgba(0,0,0,.28);animation:pwaIn .28s ease-out both}
+@keyframes pwaIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pwa[hidden]{display:none}
+.pwa img{width:34px;height:34px;border-radius:9px;flex:0 0 auto;background:#5C1526}
+.pwat{flex:1;min-width:0;font-family:'Changa';font-weight:800;font-size:12px;line-height:1.5}
+.pwat span{display:block;font-family:'Plex';font-weight:500;font-size:10.5px;color:#E3C98F;margin-top:2px;line-height:1.6}
+.pwab{flex:0 0 auto;font-family:'Changa';font-weight:800;font-size:12px;color:#3A1018;background:var(--gold2);border:none;border-radius:9px;padding:9px 14px;cursor:pointer}
+.pwax{flex:0 0 auto;background:transparent;border:none;color:#E3C98F;font-size:18px;line-height:1;padding:4px 6px;cursor:pointer}
+@media(min-width:761px){.pwa{display:none}}
 </style>
 </head>
 <body>
@@ -1185,6 +1202,12 @@ html[data-theme="dark"] #khutub .list .lks .live,html[data-theme="dark"] #durus 
 
 </main></div>
 
+<div class="pwa" id="pwa" hidden>
+ <img src="img/icon-192.png" alt="">
+ <div class="pwat">أضف الموقع للشاشة الرئيسية<span id="pwasub">زي تطبيق — تفتحه بضغطة من غير متصفح</span></div>
+ <button class="pwab" id="pwabtn" type="button">إضافة</button>
+ <button class="pwax" id="pwax" type="button" aria-label="إغلاق">×</button>
+</div>
 <footer id="foot"><div class="wrap">
   <div class="in">
     <a class="fb" href="#home" aria-label="الشيخ د. أيمن بن علي موسى — الصفحة الرئيسية"><img src="img/logo-gold-md.webp" alt=""><div><b>الشيخ د. أيمن بن علي موسى</b><span>الموقع العلمي والدعوي الرسمي</span></div></a>
@@ -2416,6 +2439,60 @@ var Hijri = (function () {
     if (pop.contains(t) || (sq && sq.contains(t)) || (sbtn && sbtn.contains(t))) return;
     closePop();
   });
+})();
+</script>
+
+<script>
+/* شريط «أضف للشاشة الرئيسية» + تسجيل عامل الخدمة */
+(function () {
+  var box = document.getElementById('pwa');
+  var standalone = false;
+  try { standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
+  var KEY = 'sheikh-pwa-hide', hid = 0;
+  try { hid = +(localStorage.getItem(KEY) || 0); } catch (e) {}
+  var recent = hid && (Date.now() - hid) < 14 * 86400000;
+  var deferred = null, shown = false;
+
+  function show(mode, sub) {
+    if (!box || standalone || recent || shown) return;
+    shown = true;
+    var s = document.getElementById('pwasub');
+    if (s && sub) s.textContent = sub;
+    box.setAttribute('data-mode', mode);
+    var b = document.getElementById('pwabtn');
+    if (b) b.hidden = mode !== 'android';
+    box.hidden = false;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    show('android', 'زي تطبيق — تفتحه بضغطة من غير متصفح');
+  });
+  window.addEventListener('appinstalled', function () {
+    if (box) box.hidden = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  });
+  var ua = navigator.userAgent || '';
+  var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iOS && !standalone && !recent) {
+    setTimeout(function () { show('ios', 'اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»'); }, 2600);
+  }
+  var btn = document.getElementById('pwabtn');
+  if (btn) btn.addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; if (box) box.hidden = true; });
+  });
+  var x = document.getElementById('pwax');
+  if (x) x.addEventListener('click', function () {
+    if (box) box.hidden = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
