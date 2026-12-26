@@ -800,6 +800,23 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  #fatwa .faq p{font-size:13px;line-height:2.05}
 }
 }
+/* ===== أزرار المشاركة (واتساب + تليجرام) جنب أزرار الصف ===== */
+.shr{display:inline-flex;align-items:center;justify-content:center;width:30px;height:27px;border-radius:8px;border:1px solid;flex:0 0 auto;text-decoration:none;transition:transform .15s ease}
+.shr svg{width:14px;height:14px;display:block}
+.shr-wa{background:#E9F7EE;border-color:#25D366;color:#128C4A}
+.shr-tg{background:#E9F3FB;border-color:#229ED9;color:#1B7FB0}
+#khutub .list .shr{width:36px;height:33px}
+.shr:hover{transform:translateY(-1px)}
+.shr:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+html[data-theme="dark"] .shr-wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.55);color:#63d996}
+html[data-theme="dark"] .shr-tg{background:rgba(34,158,217,.16);border-color:rgba(34,158,217,.55);color:#6ec3ea}
+@media (max-width:760px){
+ .list li.hasShr{display:block}
+ .list li.hasShr .lks{max-width:100%;justify-content:flex-start;margin-top:8px}
+ .shr{width:31px;height:29px;border-radius:7px}
+ #khutub .list .shr{width:33px;height:30px}
+ .shr svg{width:13px;height:13px}
+}
 </style>
 </head>
 <body>
@@ -1450,11 +1467,80 @@ var Hijri = (function () {
     }
   };
 
+  /* ===== أزرار المشاركة: واتساب + تليجرام جنب أزرار كل صف =====
+     بتتحط بعد الرسم وبعد «عرض المزيد»، واللينك = لينك العنصر نفسه لو موجود
+     وإلا لينك الصفحة الحالية. مفيش أي طلب شبكة ولا مكتبات. */
+  var SHR_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.6-5.8c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.8.9-.8 1.9 0 1 .8 2 .9 2.1.1.2 1.5 2.4 3.7 3.2 1.9.7 2.3.6 2.7.6.5 0 1.5-.5 1.7-1.1.2-.6.2-1.1.1-1.2 0-.1-.1-.1-.3-.2Z"/></svg>';
+  var SHR_TG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.2c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 12.9 3.2 11.5c-.9-.3-1-.9.2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.8Z"/></svg>';
+
+  function pageUrl() {
+    var u = location.origin + location.pathname + (location.hash || '#home');
+    return u;
+  }
+
+  function shares() {
+    var boxes = document.querySelectorAll('#khutub .list, #durus .list, #sharh .list');
+    for (var i = 0; i < boxes.length; i++) {
+      var lis = boxes[i].children;
+      for (var j = 0; j < lis.length; j++) {
+        var li = lis[j];
+        if (!li || li.nodeType !== 1) continue;
+        if (li.getAttribute('data-shr') === '1') continue;
+        var b = li.querySelector('b');
+        if (!b || li.className.indexOf('khmore') >= 0) continue;
+        var title = (b.textContent || '').trim();
+        if (!title) continue;
+        var as = li.querySelectorAll('a'), item = null, k;
+        for (k = 0; k < as.length; k++) {
+          if (as[k].className.indexOf('shr') === 0) continue;
+          if (as[k].className.indexOf('live') >= 0) { item = as[k]; break; }
+        }
+        var url = item ? item.href : pageUrl();
+        if (!url) url = pageUrl();
+        var lks = li.querySelector('.lks');
+        if (!lks) {
+          lks = document.createElement('span');
+          lks.className = 'lks';
+          if (item) lks.appendChild(item);
+          li.appendChild(lks);
+        }
+        var wa = document.createElement('a');
+        wa.className = 'shr shr-wa'; wa.target = '_blank'; wa.rel = 'noopener';
+        wa.setAttribute('aria-label', 'مشاركة «' + title + '» على واتساب');
+        wa.title = 'مشاركة على واتساب';
+        wa.href = 'https://wa.me/?text=' + encodeURIComponent(title + '\n' + url);
+        wa.innerHTML = SHR_WA;
+        var tg = document.createElement('a');
+        tg.className = 'shr shr-tg'; tg.target = '_blank'; tg.rel = 'noopener';
+        tg.setAttribute('aria-label', 'مشاركة «' + title + '» على تليجرام');
+        tg.title = 'مشاركة على تليجرام';
+        tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title);
+        tg.innerHTML = SHR_TG;
+        lks.appendChild(wa); lks.appendChild(tg);
+        li.setAttribute('data-shr', '1');
+        li.classList.add('hasShr');
+      }
+    }
+  }
+
   function lists() {
     each('[data-list]', function (box) {
       var fn = R[box.getAttribute('data-list')];
       if (fn) { try { fn(box); } catch (e) { /* يبقى المحتوى الثابت */ } }
     });
+    try { shares(); } catch (e) { /* بدون أزرار مشاركة */ }
+  }
+
+  /* أي إعادة رسم بعد كده (عرض المزيد / تغيير صفحة) بتضيف الأزرار تاني */
+  function watchShares() {
+    if (!window.MutationObserver) return;
+    var t = null;
+    var obs = new MutationObserver(function () {
+      if (t) return;
+      t = setTimeout(function () { t = null; try { shares(); } catch (e) {} }, 120);
+    });
+    var roots = document.querySelectorAll('#khutub .list, #durus .list, #sharh .list');
+    for (var i = 0; i < roots.length; i++) obs.observe(roots[i], { childList: true, subtree: true });
   }
 
 
@@ -1805,7 +1891,7 @@ var Hijri = (function () {
   });
 
   function ready() {
-    chrome(); scalars(); lists();
+    chrome(); scalars(); lists(); try { watchShares(); } catch (e) { /* بدون مراقبة */ }
     try { audioSlots(); } catch (e) { /* لا مشغل صوت */ }
     try { countdowns(); } catch (e) { /* لا عدّادات */ }
     try { players(); } catch (e) { /* لا مشغل */ }
