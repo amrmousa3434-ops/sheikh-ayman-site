@@ -1039,10 +1039,10 @@ html[data-theme="dark"] .icsbtn{background:var(--wine2);border-color:var(--wine2
  <section class="box" id="khcard">
   <div class="bh"><h2>خطبة الجمعة</h2></div>
   <div class="khc">
-   <div class="khh"><b>الموعد الأسبوعي</b><span>كل جمعة قبل صلاة الظهر — أذان الظهر <i class="kht" data-khut-time>١٢:٠٤ م</i></span></div>
+   <div class="khh"><b>الموعد الأسبوعي</b><span>كل جمعة بعد أذان الظهر — <i class="kht" data-khut-time>١٢:٠٤ م</i></span></div>
    <div class="khf"><a class="khpill" href="https://t.me/ayman0mousa/7679" target="_blank" rel="noopener">مباشر</a></div>
    <div class="kcd" id="kcd" aria-hidden="true">
-    <span class="kcdl">باقي على<br>صلاة الجمعة</span>
+    <span class="kcdl">باقي على<br>الخطبة القادمة</span>
     <span class="kcdu"><b data-kcd="d">—</b><i>يوم</i></span>
     <span class="kcdu"><b data-kcd="h">—</b><i>ساعة</i></span>
     <span class="kcdu"><b data-kcd="m">—</b><i>دقيقة</i></span>
@@ -1756,7 +1756,7 @@ var Hijri = (function () {
     ]
   };
   /* الخطبة مش درس: ليها مكانها في صفحة «خطب الجمعة»، بس وقتها لسه محسوب من الظهر */
-  SCHED.khutbah = { dow: 5, name: 'خطبة الجمعة', day: 'الجمعة', label: 'قبل صلاة الظهر', solar: 'dhuhr', leadMin: 0, url: 'https://t.me/ayman0mousa/7679' };
+  SCHED.khutbah = { dow: 5, name: 'خطبة الجمعة', day: 'الجمعة', label: 'بعد أذان الظهر', solar: 'dhuhr', leadMin: 0, url: 'https://t.me/ayman0mousa/7679' };
   window.__SCHED = SCHED;
   window.__SCHEDHELP = { cdText: cdText, nextOf: nextOf, curOf: curOf, cairoParts: cairoParts, lessonInstant: lessonInstant, cairoClock: cairoClock };
   var ARD = '٠١٢٣٤٥٦٧٨٩', PId = Math.PI, RAD = PId / 180, J1970 = 2440588, J2000 = 2451545, OBL = RAD * 23.4397;
