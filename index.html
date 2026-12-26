@@ -352,7 +352,7 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
 .fvg header h2{font-family:'Changa';font-weight:800;font-size:14px;color:var(--wine)}
 .fvg header em{font-size:9.5px;color:var(--gold);font-style:normal}
 .fvg .fvsrc{padding:10px 14px 0;margin:0;font-size:10px;color:var(--gold);line-height:1.9}
-.fvg .fvsrc a{color:var(--gold);text-decoration:none}
+.fvg .fvsrc a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(176,138,62,.55);padding-bottom:1px;font-weight:700}
 .fvg .faq details{border-bottom:1px solid var(--line);padding:0 14px}
 .fvg .faq details:last-child{border-bottom:none}
 .fvg .faq summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:12px 0;font-size:11.5px;color:var(--ink);line-height:1.9}
@@ -671,6 +671,12 @@ html{scroll-behavior:smooth}
 #streamblock .sit.live .slv::after{animation-delay:1.1s}
 #streamblock .sit.live .scd{color:#177245;font-weight:700}
 #streamblock .sit.ended .slv{background:transparent;color:var(--mut);border:1px solid var(--line);cursor:default}
+#streamblock .slvl{display:none}
+#streamblock .sit.live .slvl{display:inline-block;margin-top:9px;padding-inline-start:6px;font-size:11.5px;font-weight:700;color:#177245;text-decoration:none;border-bottom:1px solid rgba(23,114,69,.45);line-height:1.9}
+html[data-theme="dark"] #streamblock .sit.live .slvl{color:#5FD08C;border-bottom-color:rgba(95,208,140,.45)}
+.days .d .dlv{display:none}
+.days .d.islive .dlv{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:700;color:#FFF6E4;background:#177245;border-radius:999px;padding:4px 12px;text-decoration:none;line-height:1.6}
+html[data-theme="dark"] .days .d.islive .dlv{background:#1B7F4C;color:#fff}
 @keyframes slvPulse{0%{transform:scale(1);opacity:.85}70%{opacity:.3}100%{transform:scale(1.4);opacity:0}}
 html[data-theme="dark"] #streamblock .slv{background:#A62B3F}
 html[data-theme="dark"] #streamblock .sit.live .slv{background:#1B7F4C}
@@ -1358,7 +1364,7 @@ var Hijri = (function () {
       { dow: 5, key: 'fri-khutbah', name: 'خطبة الجمعة', day: 'الجمعة', label: 'بعد صلاة الظهر', solar: 'dhuhr',
         url: 'https://t.me/ayman0mousa/7679' },
       { dow: 5, key: 'fri-asr', name: 'فقه البقالات والسوبر ماركت', day: 'الجمعة', label: 'بعد صلاة العصر', solar: 'asr',
-        url: 'https://youtu.be/SFopmtpbV1o' }
+        url: 'https://t.me/ayman0mousa/7612' }
     ]
   };
   window.__SCHED = SCHED;
@@ -1832,6 +1838,7 @@ var Hijri = (function () {
       html += '<div class="sit" data-sk="' + l.key + '">' +
         '<div class="sitmain"><b class="snm">' + l.name + '</b><span class="stm">' + l.label + '</span></div>' +
         '<div class="sitact"><a class="slv" href="' + l.url + '" target="_blank" rel="noopener" aria-label="' + l.name + ' — مباشر">مباشر</a><span class="scd">—</span></div>' +
+        '<a class="slvl" href="' + l.url + '" target="_blank" rel="noopener">دخول البث المباشر ←</a>' +
         '</div>';
     });
     html += '</div>';
@@ -1877,6 +1884,22 @@ var Hijri = (function () {
       }
     });
   }
+  function paintDays(now) {
+    var cards = document.querySelectorAll('#durus .days .d');
+    Array.prototype.forEach.call(cards, function (card) {
+      var b = card.querySelector('b'); if (!b) return;
+      var nm = (b.textContent || '').trim(), lv = null;
+      L.forEach(function (l) { if (l.day === nm && H.curOf(l, now) != null) lv = l; });
+      var a = card.querySelector('.dlv');
+      if (lv) {
+        if (!a) { a = document.createElement('a'); a.className = 'dlv'; a.target = '_blank'; a.rel = 'noopener'; card.appendChild(a); }
+        a.setAttribute('href', lv.url); a.textContent = 'مباشر الآن ←';
+        card.classList.add('islive');
+      } else if (a) {
+        a.parentNode.removeChild(a); card.classList.remove('islive');
+      }
+    });
+  }
   function factClock() {
     var a = document.querySelector('#home a.frow[href="#khutub"]'); if (!a) return;
     var el = a.querySelector('div > span') || a.querySelector('span'); if (!el) return;
@@ -1888,7 +1911,8 @@ var Hijri = (function () {
   }
   factClock();
   paint();
-  setInterval(function () { paint(); factClock(); }, 1000);
+  paintDays(Date.now());
+  setInterval(function () { paint(); paintDays(Date.now()); factClock(); }, 1000);
   window.addEventListener('hashchange', paint);
 })();
 </script>
