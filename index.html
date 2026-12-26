@@ -306,6 +306,23 @@ footer .cp{text-align:center;font-size:10px;color:#C9A98F;margin-top:18px;paddin
 .list li.kha{display:block}
 .list li.kha .lks{justify-content:flex-start;max-width:100%;margin-top:10px}
 .list li.kha .player{margin-top:12px}
+.fvg{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);margin-top:16px;box-shadow:0 8px 20px rgba(92,21,38,.05)}
+.fvg header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:linear-gradient(180deg,rgba(176,138,62,.18),rgba(176,138,62,.06));border-bottom:1px solid var(--line)}
+.fvg header h2{font-family:'Changa';font-weight:800;font-size:14px;color:var(--wine)}
+.fvg header em{font-size:9.5px;color:var(--gold);font-style:normal}
+.fvg .fvsrc{padding:10px 14px 0;margin:0;font-size:10px;color:var(--gold);line-height:1.9}
+.fvg .fvsrc a{color:var(--gold);text-decoration:none}
+.fvg .faq details{border-bottom:1px solid var(--line);padding:0 14px}
+.fvg .faq details:last-child{border-bottom:none}
+.fvg .faq summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:12px 0;font-size:11.5px;color:var(--ink);line-height:1.9}
+.fvg .faq summary::-webkit-details-marker{display:none}
+.fvg .fqn{flex:0 0 20px;height:20px;border-radius:6px;background:rgba(176,138,62,.18);color:var(--wine);font-family:'Changa';font-weight:800;font-size:9.5px;display:grid;place-items:center;font-style:normal;margin-top:2px}
+.fvg .faq details p{padding:0 30px 13px 0;font-size:11px;color:var(--mut);line-height:2}
+.fvg .faq details[open] summary{color:var(--wine);font-weight:700}
+.fvg .morewrap{padding:12px 14px 14px}
+.faq.lim details.fq-lim{display:none}
+html[data-theme="dark"] .fvg{background:#241B1D;border-color:rgba(216,188,126,.22)}
+html[data-theme="dark"] .fvg header{background:linear-gradient(180deg,rgba(176,138,62,.22),rgba(176,138,62,.08))}
 .list li>a.frow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-decoration:none;color:inherit;border-radius:8px}
 .list li>a.frow:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .list button.live,.morewrap button.live{background:transparent;cursor:pointer;font-family:'Changa','Segoe UI',Tahoma,sans-serif}
@@ -881,12 +898,18 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
  <section class="box">
   <div class="fsearch"><input placeholder="ابحث في الفتاوى..."><button>بحث</button></div>
   <p id="fnores" hidden style="font-size:12px;color:#7A6152;line-height:1.9;margin:8px 0 0">لا توجد فتوى تطابق هذه الكلمة. جرّب كلمة أخرى، أو امسح الخانة لعرض كل الفتاوى.</p>
-  <div class="bh" data-fg="1"><h2>فتاوى الصيام</h2></div>
-  <p data-fg="1" style="font-size:11.5px;color:#7A6152;line-height:1.9;margin:-4px 0 10px">من حلقة «مع الرحمة» مع فضيلة الشيخ — <a href="https://youtu.be/dD6XHuR4YU0" target="_blank" rel="noopener" style="color:var(--gold)">مشاهدة الحلقة</a></p>
+  <section class="fvg" data-fg="1">
+  <header><h2>فتاوى الصيام</h2><em>٨ أسئلة</em></header>
+  <p class="fvsrc">من حلقة «مع الرحمة» مع فضيلة الشيخ — <a href="https://youtu.be/dD6XHuR4YU0" target="_blank" rel="noopener">مشاهدة الحلقة</a></p>
   <div class="faq" data-list="fatwas-faq"><details open><summary>مريض قرر الأطباء أنه لا يقدر على الصيام ويستشعر الحرج فيُشقّ على نفسه ويصوم — ما الحكم؟</summary><p>الإسلام جاء باليسر، والنبي ﷺ قال: «إذا مرض العبد أو سافر كُتب له ما كان يعمل صحيحًا مقيمًا». ومن أهل الأعذار: الشيخ الكبير والمرأة العجوز، وأصحاب الأمراض المزمنة التي لا يُرجى برؤها كغسيل الكلى والسرطان المتقدم وأمراض الكبد والسكر المرتفع؛ يفطر ويطعم عن كل يوم مسكينًا، وآية «وعلى الذين يطيقونه فدية طعام مسكين» محكمة في حقهم. ومن يشق على نفسه فليأخذ بالرخصة، فإن الله يحب أن تُؤتى رخصه.</p></details><details><summary>كيف يطعم من عليه فدية الصيام، وكم مقدارها؟</summary><p>كان أنس بن مالك رضي الله عنه إذا ضعف عن الصيام دعا ثلاثين مسكينًا فأطعمهم. والمقدار من غالب قوت البلد — في مصر مثلًا من كيلو وربع إلى كيلو وثلاثمئة جرام من الأرز الأبيض — والمرجع في ذلك إلى العادة والعرف، ويجوز أن يدعو المساكين إلى طعام أو يوزّع وجبات.</p></details><details><summary>امرأة توالى عليها الحمل والرضاع فلم تجد وقتًا للقضاء حتى اجتمع عليها عدة رمضانات — ماذا تفعل؟</summary><p>تفطر وتطعم عن كل يوم مسكينًا؛ لحديث عائشة رضي الله عنها: «وضع عن المسافر شطر الصلاة وعن الحامل والمرضع الصيام»، ولأثر ابن عباس أن الآية في حق الشيخ الكبير والمرأة الكبيرة والحامل والمرضع. فإن قدرت على القضاء قضت، وإن عجزت عن الإطعام فهي كالشيخ الكبير.</p></details><details><summary>امرأة عجزت عن قضاء أيام الحيض أو النفاس، أو تتحرج من الفطر فيهما — ما الحكم؟</summary><p>الحيض والنفاس ليس فيهما إلا القضاء ولا إطعام فيهما، ولم يرد في الشارع حديث بأن الحائض إذا عجزت عن الصيام تطعم. ولا يجوز أن تتحرج فتصوم أو تُمسك بل تفطر لأنها ستقضي؛ والنبي ﷺ قال: «أليس إذا حاضت لم تصل ولم تصم». ومثاله: من وضعت في رمضان، فأيام الحمل يجوز فيها الإطعام وأيام النفاس لا فيها إلا القضاء.</p></details><details><summary>هل كل مرض يبيح الفطر؟ وما حكم المرض اليسير كالزكام والصداع؟</summary><p>المرض اليسير — كالزكام والصداع اليسير والجرح في الإصبع — لا يبيح الفطر عند الأئمة الأربعة. والذي يبيح الفطر: ما يتأخر به البرء بالصيام، أو يزداد به المرض، أو تقع به مشقة.</p></details><details><summary>ما حكم الحقن والقطرات والبخاخ والمحاليل للصائم؟</summary><p>الراجح — وهو قول مجمع الفقه الإسلامي — أن جميع أنواع الحقن لا تفسد الصيام، سواء كانت فيتامينات أو مسكنات، في العضل أو الوريد، إلا المحاليل لأنها يُستغنى بها عن الطعام والشراب. وكل ما دخل إلى الجوف من طريق الفم أو الأنف يفسد الصيام، كقطرات الأنف والبخاخ.</p></details><details><summary>ما حكم علاج الأسنان والمضمضة والفرشاة والمعجون للصائم؟</summary><p>إذا كانت الحالة ملحّة ولا يبتلع الصائم شيئًا فلا حرج في عمل طبيب الأسنان أثناء الصيام، وإلا أُخّر لما بعد الإفطار. والفرشاة والمعجون لا حرج فيهما قبل الزوال وبعده قياسًا على السواك الرطب، وكذلك المضمضة لألم الأسنان، مع الاحتياط ألا يصل شيء إلى الحلق.</p></details><details><summary>من ابتلع ماء المضمضة أو غبارًا أو ريقًا بغير قصد، وهل القرنفل يفطر؟</summary><p>ما وصل إلى الجوف بغير قصد لا يفطر، ومنه ما نزل من ماء المضمضة؛ واستدل بحديث: «وبالغ في الاستنشاق إلا أن تكون صائمًا». ووضع بذور القرنفل على موضع الألم يُسكّن الألم ولا يفطر.</p></details></div>
-  <div class="bh" data-fg="2" style="margin-top:28px"><h2>فتاوى متفرقة</h2></div>
-  <p data-fg="2" style="font-size:11.5px;color:#7A6152;line-height:1.9;margin:-4px 0 10px">من حلقة «مسائل مهمة لعامة الأمة» — <a href="https://youtu.be/JNvgyBqFzew" target="_blank" rel="noopener" style="color:var(--gold)">مشاهدة الحلقة</a></p>
+  <div class="morewrap"><button class="live" type="button" data-more="fatwas-faq" aria-expanded="false">عرض المزيد</button></div>
+  </section>
+  <section class="fvg" data-fg="2">
+  <header><h2>فتاوى متفرقة</h2><em>١١ سؤالاً</em></header>
+  <p class="fvsrc">من حلقة «مسائل مهمة لعامة الأمة» — <a href="https://youtu.be/JNvgyBqFzew" target="_blank" rel="noopener">مشاهدة الحلقة</a></p>
   <div class="faq" data-list="fatwas-faq2"></div>
+  <div class="morewrap"><button class="live" type="button" data-more="fatwas-faq2" aria-expanded="false">عرض المزيد</button></div>
+  </section>
   <div style="margin-top:16px"><a class="btn" style="width:100%;justify-content:center" href="#contact">أرسل سؤالك للشيخ</a></div>
  </section>
 </main></div>
@@ -1114,6 +1137,17 @@ var Hijri = (function () {
     });
   }
 
+  function fatwaList(box, arr, limit) {
+    var AR = '٠١٢٣٤٥٦٧٨٩';
+    function num(n) { var s = String(n), o = ''; for (var i = 0; i < s.length; i++) o += AR[+s[i]]; return o; }
+    box.innerHTML = (arr || []).map(function (f, i) {
+      return '<details' + (i >= limit ? ' class="fq-lim"' : '') + (i === 0 ? ' open' : '') +
+        '><summary><i class="fqn">' + num(i + 1) + '</i><span>' + esc(f.question) + '</span></summary>' +
+        '<p>' + esc(f.answer) + '</p></details>';
+    }).join('');
+    box.classList.add('lim');
+  }
+
   var R = {
     'books': function (box) {
       var b = D.books || [];
@@ -1134,16 +1168,8 @@ var Hijri = (function () {
         return '<li>' + esc(f.question) + ' <span>+</span></li>';
       }).join('');
     },
-    'fatwas-faq': function (box) {
-      box.innerHTML = (D.fatwas || []).map(function (f, i) {
-        return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.question) + '</summary><p>' + esc(f.answer) + '</p></details>';
-      }).join('');
-    },
-    'fatwas-faq2': function (box) {
-      box.innerHTML = (D.fatwas_ep2 || []).map(function (f, i) {
-        return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.question) + '</summary><p>' + esc(f.answer) + '</p></details>';
-      }).join('');
-    },
+    'fatwas-faq': function (box) { fatwaList(box, D.fatwas, 4); },
+    'fatwas-faq2': function (box) { fatwaList(box, D.fatwas_ep2, 4); },
     'sharh': function (box) {
       var A = D.sharh || [], open = !!window.__sharhOpen, n = A.length;
       box.innerHTML = A.map(function (s, i) {
@@ -1663,8 +1689,17 @@ var Hijri = (function () {
       .trim()
       .toLowerCase();
   }
+  function moreBtns(on) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-more]'), function (b) {
+      b.parentNode.style.display = on ? '' : 'none';
+      b.textContent = 'عرض المزيد'; b.setAttribute('aria-expanded', 'false');
+      var l = document.querySelector('.faq[data-list="' + b.getAttribute('data-more') + '"]');
+      if (l) { if (on) l.classList.add('lim'); else l.classList.remove('lim'); }
+    });
+  }
   function apply() {
     var q = norm(inp.value), shown = 0;
+    moreBtns(!q);
     [['1', 'fatwas-faq'], ['2', 'fatwas-faq2']].forEach(function (pair) {
       var list = document.querySelector('.faq[data-list="' + pair[1] + '"]');
       if (!list) return;
@@ -1687,6 +1722,15 @@ var Hijri = (function () {
   btn.addEventListener('click', function (e) { e.preventDefault(); apply(); });
   window.addEventListener('hashchange', function () { setTimeout(apply, 80); });
   window.addEventListener('load', function () { setTimeout(apply, 80); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-more]'), function (b) {
+    b.addEventListener('click', function () {
+      var l = document.querySelector('.faq[data-list="' + b.getAttribute('data-more') + '"]');
+      if (!l) return;
+      var lim = l.classList.toggle('lim');
+      b.textContent = lim ? 'عرض المزيد' : 'عرض أقل';
+      b.setAttribute('aria-expanded', lim ? 'false' : 'true');
+    });
+  });
   apply();
 })();
 
