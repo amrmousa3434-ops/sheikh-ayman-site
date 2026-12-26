@@ -424,6 +424,39 @@ body:after{background:radial-gradient(640px 430px at 50% -8%,rgba(216,188,126,.2
 .btn.rd svg{stroke:var(--wine);fill:none}
 
 /* ===== الوضع المظلم ===== */
+
+/* ===== بحث الموقع ===== */
+.spop{position:absolute;left:0;right:0;top:100%;z-index:80;background:var(--card);border-bottom:2px solid var(--gold2);box-shadow:0 22px 46px rgba(42,10,18,.20)}
+.spop[hidden]{display:none}
+.spop .in{max-width:1240px;margin:0 auto;padding:12px 24px 16px}
+.sbar{display:none;gap:8px;align-items:center;margin-bottom:10px}
+.sbar input::-webkit-search-cancel-button,.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.sbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:'Plex',sans-serif;font-size:13px;background:#FFFDF7;color:var(--ink);outline:none}
+.sbar .sx{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#FFFDF7;color:var(--wine);font-size:15px;cursor:pointer;font-family:'Plex',sans-serif;line-height:1}
+.slist{max-height:min(62vh,520px);overflow:auto;-webkit-overflow-scrolling:touch}
+.sitem{display:block;padding:10px 12px;border-radius:10px;border:1px solid transparent}
+.sitem:hover,.sitem.on{background:rgba(176,138,62,.12);border-color:var(--gold3)}
+.sitem .ss{display:block;font-size:9.5px;color:var(--gold);letter-spacing:.04em;margin-bottom:3px}
+.sitem b{display:block;font-family:'Changa',sans-serif;font-weight:800;font-size:13px;color:var(--wine);line-height:1.65}
+.sitem .sx2{display:block;font-size:11px;color:var(--mut);line-height:1.9;margin-top:3px}
+.sitem mark{background:rgba(216,188,126,.5);color:inherit;border-radius:3px;padding:0 1px}
+.smsg{padding:16px 12px;font-size:12px;color:var(--mut)}
+.hit{animation:hitf 2.2s ease-out 1;border-radius:10px}
+@keyframes hitf{0%,55%{background:rgba(216,188,126,.34);box-shadow:0 0 0 2px rgba(176,138,62,.5)}100%{background:transparent;box-shadow:none}}
+html[data-theme="dark"] .spop{box-shadow:0 22px 46px rgba(0,0,0,.55)}
+html[data-theme="dark"] .sbar input,html[data-theme="dark"] .sbar .sx{background:#241B1D;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .sitem:hover,html[data-theme="dark"] .sitem.on{background:rgba(216,188,126,.12)}
+html[data-theme="dark"] .sitem mark{background:rgba(216,188,126,.32);color:#fff}
+html[data-theme="dark"] .hit{animation-name:hitfd}
+@keyframes hitfd{0%,55%{background:rgba(216,188,126,.22);box-shadow:0 0 0 2px rgba(216,188,126,.5)}100%{background:transparent;box-shadow:none}}
+.iconbtn.th-search{display:none}
+@media(max-width:760px){
+ .spop{position:fixed;top:0;left:0;right:0;bottom:0;max-height:100%;overflow:auto;padding-top:env(safe-area-inset-top)}
+ .spop .in{padding:12px 14px 24px}
+ .sbar{display:flex}
+ .slist{max-height:none;overflow:visible}
+ .iconbtn.th-search{display:grid}
+}
 html[data-theme="dark"]{
   color-scheme:dark;
   --wine:#F2DFB8; --wine2:#E4C88F; --wine3:#C79A6A;
@@ -665,9 +698,16 @@ html[data-theme="dark"] #streamblock .sit.ended .slv{background:transparent;colo
     <a href="#contact">تواصل معنا</a>
   </nav>
   <div class="hdact">
-    <div class="search"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104 10l5 5 1-1-5-5a6 6 0 00-5-9z"/></svg><input placeholder="ابحث في الموقع..."></div>
+    <div class="search"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104 10l5 5 1-1-5-5a6 6 0 00-5-9z"/></svg><input id="sq" type="search" placeholder="ابحث في الموقع..." autocomplete="off" aria-label="ابحث في الموقع"></div>
+    <button class="iconbtn th-search" type="button" id="sbtn" aria-label="بحث في الموقع" title="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6L20 20"/></svg></button>
     <button class="iconbtn th-moon" type="button" aria-label="الوضع الليلي" title="الوضع الليلي"><svg viewBox="0 0 24 24" style="fill:#B08A3E;stroke:none"><path d="M20.5 14.5A8.5 8.5 0 1110 3.2a6.8 6.8 0 0010.5 11.3z"/></svg></button>
     <button class="iconbtn th-sun" type="button" aria-label="الوضع النهاري" title="الوضع النهاري"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+  </div>
+  <div class="spop" id="spop" hidden>
+    <div class="in">
+      <div class="sbar"><input id="sq2" type="search" placeholder="ابحث في الموقع..." autocomplete="off" aria-label="ابحث في الموقع"><button class="sx" type="button" id="sclose" aria-label="إغلاق البحث">✕</button></div>
+      <div class="slist" id="slist" role="listbox" aria-label="نتائج البحث"></div>
+    </div>
   </div>
 </div></header>
 
@@ -1835,6 +1875,229 @@ var Hijri = (function () {
   paint();
   setInterval(paint, 1000);
   window.addEventListener('hashchange', paint);
+})();
+</script>
+
+<script>
+/* بحث الموقع — فهرس JSON محلي يتحمّل أول ما الزائر يفتح البحث */
+(function () {
+  var pop = document.getElementById('spop'), list = document.getElementById('slist');
+  if (!pop || !list) return;
+  var sq = document.getElementById('sq'), sq2 = document.getElementById('sq2');
+  var sbtn = document.getElementById('sbtn'), sclose = document.getElementById('sclose');
+  var IDX = null, LOAD = null, ACT = -1, RES = [];
+
+  var AR = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه' };
+  function clean(c) {
+    if (c >= '\u064B' && c <= '\u0652') return '';
+    if (c === '\u0670' || c === '\u0640') return '';
+    if (AR[c]) return AR[c];
+    if (c >= '\u0660' && c <= '\u0669') return String(c.charCodeAt(0) - 0x0660);
+    if (c >= '\u06F0' && c <= '\u06F9') return String(c.charCodeAt(0) - 0x06F0);
+    return c;
+  }
+  function norm(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    var out = '', i, c;
+    for (i = 0; i < s.length; i++) { c = clean(s.charAt(i)); if (c) out += c; }
+    return out.replace(/[^\w\u0600-\u06FF]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  /* خريطة بين النص المطبَّع والنص الأصلي، عشان نلاقي مكان الكلمة ونعلّمها */
+  function chars(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    var n = '', map = [], i, c;
+    for (i = 0; i < s.length; i++) {
+      c = clean(s.charAt(i));
+      if (c && /[\w\u0600-\u06FF]/.test(c)) { n += c; map.push(i); }
+    }
+    return { n: n, map: map };
+  }
+  function findIn(text, word) {
+    var w = chars(word).n;
+    if (!w) return null;
+    var c = chars(text), p = c.n.indexOf(w);
+    if (p < 0) return null;
+    return { start: c.map[p], end: c.map[p + w.length - 1] + 1 };
+  }
+  function markText(text, word) {
+    var frag = document.createDocumentFragment(), m = findIn(text, word);
+    if (!m) { frag.appendChild(document.createTextNode(text)); return frag; }
+    frag.appendChild(document.createTextNode(text.slice(0, m.start)));
+    var mk = document.createElement('mark');
+    mk.textContent = text.slice(m.start, m.end);
+    frag.appendChild(mk);
+    frag.appendChild(document.createTextNode(text.slice(m.end)));
+    return frag;
+  }
+  function snippet(text, word) {
+    text = String(text || '');
+    if (!text) return '';
+    var m = findIn(text, word), st = m ? Math.max(0, m.start - 55) : 0;
+    var out = text.slice(st, st + 140);
+    if (st > 0) out = '…' + out;
+    if (st + 140 < text.length) out = out + '…';
+    return out;
+  }
+
+  function load(cb) {
+    if (IDX) { cb(); return; }
+    if (!LOAD) {
+      LOAD = fetch('search-index.json', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : { i: [] }; })
+        .then(function (j) {
+          IDX = (j && j.i) || [];
+          for (var i = 0; i < IDX.length; i++) {
+            IDX[i]._t = norm(IDX[i].t); IDX[i]._x = norm(IDX[i].x); IDX[i]._s = norm(IDX[i].s);
+          }
+        })
+        .catch(function () { IDX = []; });
+    }
+    LOAD.then(cb);
+  }
+
+  function variants(w) {
+    var v = [w];
+    if (w.length > 3 && w.slice(0, 2) === 'ال') v.push(w.slice(2));
+    return v;
+  }
+  function bestWord(text, word) {
+    var vs = variants(word);
+    for (var i = 0; i < vs.length; i++) if (findIn(text, vs[i])) return vs[i];
+    return vs[0];
+  }
+  function search(q) {
+    var words = norm(q).split(' ').filter(Boolean), res = [], i, w, k;
+    if (!words.length) return res;
+    for (i = 0; i < IDX.length; i++) {
+      var it = IDX[i], ok = true, score = 0;
+      for (w = 0; w < words.length; w++) {
+        var vs = variants(words[w]), hitT = false, hitX = false, hitS = false;
+        for (k = 0; k < vs.length; k++) {
+          if (it._t.indexOf(vs[k]) > -1) hitT = true;
+          if (it._x.indexOf(vs[k]) > -1) hitX = true;
+          if (it._s.indexOf(vs[k]) > -1) hitS = true;
+        }
+        if (!hitT && !hitX && !hitS) { ok = false; break; }
+        score += hitT ? 6 : (hitX ? 2 : 1);
+      }
+      if (ok) res.push({ it: it, sc: score, ord: i });
+    }
+    res.sort(function (a, b) { return b.sc - a.sc || a.ord - b.ord; });
+    return res.slice(0, 14);
+  }
+
+  function render(q) {
+    var words = norm(q).split(' ').filter(Boolean);
+    list.textContent = '';
+    ACT = -1; RES = [];
+    if (!words.length) return;
+    RES = search(q);
+    if (!RES.length) {
+      var d = document.createElement('div');
+      d.className = 'smsg';
+      d.textContent = 'مفيش نتائج لـ «' + String(q).trim() + '». جرّب كلمة أقصر أو كلمة تانية.';
+      list.appendChild(d);
+      return;
+    }
+    for (var i = 0; i < RES.length; i++) {
+      (function (it) {
+        var a = document.createElement('a');
+        a.className = 'sitem'; a.href = it.u; a.setAttribute('data-find', it.t); a.setAttribute('role', 'option');
+        var ss = document.createElement('span'); ss.className = 'ss'; ss.textContent = it.s;
+        var hw = bestWord(it.t + ' ' + (it.x || ''), words[0]);
+        var b = document.createElement('b'); b.appendChild(markText(it.t, hw));
+        var x = document.createElement('span'); x.className = 'sx2'; x.textContent = snippet(it.x, hw);
+        a.appendChild(ss); a.appendChild(b); a.appendChild(x);
+        list.appendChild(a);
+      })(RES[i].it);
+    }
+  }
+
+  function openPop() {
+    if (!pop.hidden) return;
+    pop.hidden = false;
+    var v = (sq2 && sq2.value) || (sq && sq.value) || '';
+    load(function () { render(v); });
+  }
+  function closePop() {
+    if (pop.hidden) return;
+    pop.hidden = true; ACT = -1;
+  }
+  function pick(a) {
+    var u = a.getAttribute('href'), t = a.getAttribute('data-find');
+    closePop();
+    setTimeout(function () { reveal(u, t); }, 170);
+  }
+  function findEl(sec, title) {
+    var cands = sec.querySelectorAll('summary,li,.sc,.bk,.pcard,h2,h3,p,a,span'), best = null, bestLen = 1e9;
+    var nt = norm(title);
+    for (var i = 0; i < cands.length; i++) {
+      var raw = cands[i].textContent || '';
+      if (!raw) continue;
+      var hit = raw.indexOf(title) > -1 || norm(raw).indexOf(nt) > -1;
+      if (hit && raw.length < bestLen) { best = cands[i]; bestLen = raw.length; }
+    }
+    return best;
+  }
+  function reveal(u, title) {
+    var sec = document.querySelector(u);
+    if (!sec) return;
+    var el = findEl(sec, title);
+    if (!el) {
+      var more = sec.querySelector('.morewrap button');
+      if (more && more.textContent.indexOf('عرض المزيد') > -1) { more.click(); el = findEl(sec, title); }
+    }
+    if (!el) return;
+    var det = el.closest ? el.closest('details') : null;
+    if (det) det.open = true;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - 150;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+    el.classList.add('hit');
+    setTimeout(function () { el.classList.remove('hit'); }, 2400);
+  }
+  function onKey(e) {
+    var items = list.querySelectorAll('.sitem');
+    if (e.key === 'Escape') { closePop(); if (sq) sq.blur(); if (sq2) sq2.blur(); return; }
+    if (e.key === 'Enter') {
+      if (!items.length) return;
+      e.preventDefault();
+      pick(items[ACT > -1 ? ACT : 0]);
+      return;
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!items.length) return;
+      e.preventDefault();
+      ACT = e.key === 'ArrowDown' ? Math.min(items.length - 1, ACT + 1) : Math.max(0, ACT - 1);
+      for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', i === ACT);
+      try { items[ACT].scrollIntoView({ block: 'nearest' }); } catch (err) {}
+    }
+  }
+
+  [sq, sq2].forEach(function (inp) {
+    if (!inp) return;
+    inp.addEventListener('focus', function () { openPop(); load(function () { render(inp.value); }); });
+    inp.addEventListener('input', function () {
+      if (sq) sq.value = inp.value;
+      if (sq2) sq2.value = inp.value;
+      openPop(); load(function () { render(inp.value); });
+    });
+    inp.addEventListener('keydown', onKey);
+  });
+  if (sbtn) sbtn.addEventListener('click', function () {
+    openPop();
+    if (sq2) { sq2.value = sq ? sq.value : ''; setTimeout(function () { sq2.focus(); }, 30); }
+  });
+  if (sclose) sclose.addEventListener('click', function () { closePop(); });
+  list.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.sitem') : null;
+    if (a) { e.preventDefault(); pick(a); }
+  });
+  document.addEventListener('click', function (e) {
+    if (pop.hidden) return;
+    var t = e.target;
+    if (pop.contains(t) || (sq && sq.contains(t)) || (sbtn && sbtn.contains(t))) return;
+    closePop();
+  });
 })();
 </script>
 </body>
